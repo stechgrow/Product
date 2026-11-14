@@ -11,7 +11,7 @@
   --stechgrow-text-white: #ffffff;
   --stechgrow-text-muted: rgba(255, 255, 255, 0.5);
   --stechgrow-text-placeholder: #8e8e93;
-  --stechgrow-search-bg: #141414;
+  --stechgrow-search-bg: #2C2C2C;
   --stechgrow-search-border: rgba(255, 255, 255, 0.08);
   --stechgrow-search-border-focus: rgba(138, 76, 245, 0.6);
   --stechgrow-item-hover-bg: rgba(255, 255, 255, 0.06);
@@ -29,7 +29,8 @@
   width: var(--stechgrow-sidebar-width);
   min-width: var(--stechgrow-sidebar-width);
   gap: 20px;
-  padding: 20px;
+  padding: 0;
+  margin: 20px 0 20px 20px;
   box-sizing: border-box;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   user-select: none;
@@ -41,12 +42,12 @@
    Top Brand & AI Quick Search Card (Rectangle 107: 360px x 192px, R: 20px)
    -------------------------------------------------------------------------- */
 .sidebar-brand-card {
-  width: 100%;
+  width: 360px;
   height: 192px;
   min-height: 192px;
   background-color: var(--stechgrow-bg);
   border-radius: var(--stechgrow-card-radius);
-  padding: 38px 24px 24px 24px;
+  padding: 32px 18px 24px 22px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -123,11 +124,11 @@
 .sidebar-search-wrapper {
   display: flex;
   align-items: center;
-  width: 100%;
-  height: 48px;
+  width: 319.99px;
+  height: 59.32px;
   background-color: var(--stechgrow-search-bg);
   border: 1px solid var(--stechgrow-search-border);
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 0 16px;
   box-sizing: border-box;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -175,7 +176,8 @@
    Bottom Navigation Card (Rectangle 106: 360px x 828px, R: 20px)
    -------------------------------------------------------------------------- */
 .sidebar-nav-card {
-  width: 100%;
+  width: 360px;
+  height: 828px;
   min-height: 828px;
   background-color: var(--stechgrow-bg);
   border-radius: var(--stechgrow-card-radius);
@@ -354,3 +356,4 @@
 .stechgrow-sidebar.collapsed .sidebar-nav-main {
   margin-bottom: 80px;
 }
+
