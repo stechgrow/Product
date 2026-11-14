@@ -1,0 +1,13 @@
+.stechgrow-os-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #0d0d0d;
+  overflow-x: auto;
+}
+
+.stechgrow-main-viewport {
+  flex: 1;
+  min-height: 100vh;
+  background-color: transparent;
+}
