@@ -5,28 +5,30 @@ export interface SidebarTopCardProps {
   isCollapsed?: boolean;
   onToggle?: () => void;
   className?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
 }
 
 export default function SidebarTopCard({
   isCollapsed = false,
   onToggle,
-  className = '',
+  className = '', searchValue, onSearchChange,
 }: SidebarTopCardProps) {
   return (
     <Card
       className={`${
         isCollapsed
-          ? 'w-[84px] py-6 px-2 flex flex-col items-center justify-between'
-          : 'w-[360px] p-6 flex flex-col justify-between'
-      } h-[192px] select-none shrink-0 transition-all duration-300 ${className}`}
+          ? 'w-[60px] py-3 px-2 flex flex-col items-center justify-between'
+          : 'w-[220px] p-3 flex flex-col justify-between'
+      } sidebar-top min-h-[116px] select-none shrink-0 transition-all duration-300 ${className}`}
     >
       <div
         className={`flex items-center ${
           isCollapsed ? 'flex-col gap-4 w-full' : 'justify-between w-full'
         }`}
       >
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 shrink-0" title="Stechgrow">
+        <div className="brand-lockup flex items-center gap-3">
+          <div className="brand-icon w-11 h-11 shrink-0" title="Stechgrow">
             <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
               <rect width="44" height="44" rx="9" fill="url(#stechgrow-brand-grad)" />
               <path
@@ -43,7 +45,7 @@ export default function SidebarTopCard({
           </div>
 
           {!isCollapsed && (
-            <span className="text-white text-[21px] font-medium leading-none">
+            <span className="text-white text-[16px] font-medium leading-none">
               Stechgrow
             </span>
           )}
@@ -57,7 +59,7 @@ export default function SidebarTopCard({
             isCollapsed
               ? 'w-9 h-9 rounded-lg bg-[#2C2C2C] text-white hover:bg-[#383838]'
               : 'w-7 h-7 text-zinc-400 hover:text-white'
-          } flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0`}
+          } sidebar-toggle flex items-center justify-center transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0`}
         >
           <svg
             width="24"
@@ -66,19 +68,13 @@ export default function SidebarTopCard({
             fill="none"
             className={`transition-transform duration-300 ${isCollapsed ? 'rotate-180' : ''}`}
           >
-            <path
-              d="M13.52 23.67V3.38M13.52 11.27h10.15M6.09 3.38h14.87c.72 0 1.41.29 1.91.79.51.51.8 1.2.8 1.91v14.88c0 .72-.29 1.4-.8 1.91-.5.51-1.19.8-1.91.8H6.09c-.72 0-1.4-.29-1.91-.8a2.7 2.7 0 0 1-.79-1.91V6.08c0-.71.28-1.4.79-1.91.5-.5 1.19-.79 1.91-.79Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M13.5231 23.6653V3.38086M13.5231 11.2692H23.6653M6.08545 3.38086H20.9607C21.678 3.38086 22.3659 3.66581 22.8731 4.17302C23.3803 4.68022 23.6653 5.36815 23.6653 6.08545V20.9607C23.6653 21.678 23.3803 22.3659 22.8731 22.8731C22.3659 23.3803 21.678 23.6653 20.9607 23.6653H6.08545C5.36815 23.6653 4.68022 23.3803 4.17302 22.8731C3.66581 22.3659 3.38086 21.678 3.38086 20.9607V6.08545C3.38086 5.73028 3.45082 5.37858 3.58673 5.05045C3.72265 4.72231 3.92187 4.42416 4.17302 4.17302C4.68022 3.66581 5.36815 3.38086 6.08545 3.38086Z" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" stroke="white"/>
           </svg>
         </button>
       </div>
 
       {!isCollapsed ? (
-        <SearchInput />
+        <SearchInput value={searchValue} onChange={e => onSearchChange?.(e.target.value)} />
       ) : (
         <button
           type="button"

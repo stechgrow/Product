@@ -15,7 +15,7 @@ export default function InfoButton({
       type="button"
       onClick={onInfoClick || onClick}
       aria-label="Information"
-      className={`w-[62px] h-[62px] bg-[#1E1E1E] rounded-[10px] flex items-center justify-center shrink-0 text-white transition-all hover:bg-[#2A2A2A] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6200FF] ${className}`}
+      className={`w-10 h-10 bg-[#1E1E1E] rounded-[10px] flex items-center justify-center shrink-0 text-white transition-all hover:bg-[#2A2A2A] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6200FF] ${className}`}
       {...props}
     >
       <svg

@@ -18,7 +18,7 @@ export default function DetectRiskButton({
       onClick={onDetectRisk || onClick}
       disabled={disabled}
       aria-label="Detect Risk"
-      className={`w-[268px] h-[62px] bg-white rounded-[10px] flex items-center justify-center gap-3.5 select-none text-[#111111] font-semibold text-[20px] transition-all hover:bg-zinc-100 hover:shadow-lg active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6200FF] disabled:opacity-50 disabled:pointer-events-none ${className}`}
+      className={`detect-risk px-4 h-10 bg-white rounded-[10px] flex items-center justify-center gap-3.5 select-none text-[#111111] font-semibold text-sm transition-all hover:bg-zinc-100 hover:shadow-lg active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6200FF] disabled:opacity-50 disabled:pointer-events-none ${className}`}
       {...props}
     >
       <svg

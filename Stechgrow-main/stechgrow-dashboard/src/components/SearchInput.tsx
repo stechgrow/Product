@@ -15,9 +15,9 @@ export default function SearchInput({
 }: SearchInputProps) {
   return (
     <div
-      className={`w-[320px] h-[60px] bg-[#2C2C2C] rounded-[10px] px-[7px] flex items-center gap-3.5 border border-white/5 select-none ${className}`}
+      className={`quick-search w-full h-10 bg-[#2C2C2C] rounded-[10px] px-[7px] flex items-center gap-3.5 border border-white/5 select-none ${className}`}
     >
-      <div className="w-[48px] h-[45px] rounded bg-[#1E1E1E] flex items-center justify-center shrink-0">
+      <div className="quick-search-icon w-7 h-7 rounded bg-[#1E1E1E] flex items-center justify-center shrink-0">
         <svg
           width="18"
           height="18"
@@ -36,10 +36,11 @@ export default function SearchInput({
 
       <input
         type="text"
+        aria-label={placeholder}
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        className="flex-1 bg-transparent text-[18px] font-medium text-white placeholder-zinc-400 outline-none"
+        className="flex-1 min-w-0 bg-transparent text-xs font-medium text-white placeholder-zinc-400 outline-none"
       />
     </div>
   );

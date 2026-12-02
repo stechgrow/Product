@@ -9,7 +9,7 @@ export default function AiButton({ className = '', ...props }: AiButtonProps) {
     <button
       type="button"
       aria-label="AI Assistant"
-      className={`w-[86px] h-[86px] shrink-0 rounded-[20px] bg-gradient-to-br from-[#6200FF] to-[#F78434] shadow-md flex items-center justify-center hover:opacity-90 active:scale-95 transition-all cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#6200FF]/40 ${className}`}
+      className={`header-ai w-12 h-12 shrink-0 rounded-[20px] bg-gradient-to-br from-[#6200FF] to-[#F78434] shadow-md flex items-center justify-center hover:opacity-90 active:scale-95 transition-all cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#6200FF]/40 ${className}`}
       {...props}
     >
       <svg

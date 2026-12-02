@@ -15,7 +15,7 @@ export default function ProfileAvatar({
     <button
       type="button"
       aria-label="User profile"
-      className={`relative w-[86px] h-[86px] shrink-0 rounded-[20px] shadow-[0px_4px_4px_rgba(0,0,0,0.25)] border-[5px] border-[#1E1E1E] overflow-visible cursor-pointer hover:opacity-90 active:scale-95 transition-all focus:outline-none ${className}`}
+      className={`header-profile relative w-12 h-12 shrink-0 rounded-[20px] shadow-[0px_4px_4px_rgba(0,0,0,0.25)] border-[5px] border-[#1E1E1E] overflow-visible cursor-pointer hover:opacity-90 active:scale-95 transition-all focus:outline-none ${className}`}
       {...props}
     >
       <img
@@ -25,7 +25,7 @@ export default function ProfileAvatar({
       />
       {isOnline && (
         <span
-          className="absolute -bottom-1 -right-1 w-[18px] h-[18px] bg-[#9AFF2E] rounded-full ring-2 ring-[#1E1E1E]"
+          className="absolute -bottom-1 -right-1 w-3 h-3 bg-[#9AFF2E] rounded-full ring-2 ring-[#1E1E1E]"
           aria-hidden="true"
         />
       )}

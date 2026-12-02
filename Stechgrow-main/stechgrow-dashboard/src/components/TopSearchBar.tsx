@@ -18,7 +18,7 @@ export default function TopSearchBar({
 
   return (
     <div
-      className={`w-[496px] h-[86px] bg-[#1E1E1E] rounded-[20px] shadow-md border border-white/5 flex items-center px-6 gap-4 select-none ${className}`}
+      className={`top-search flex-1 min-w-[120px] h-12 bg-[#1E1E1E] rounded-[20px] shadow-md border border-white/5 flex items-center px-3 gap-2 select-none ${className}`}
     >
       <svg
         width="24"
@@ -37,10 +37,11 @@ export default function TopSearchBar({
 
       <input
         type="text"
+        aria-label={placeholder}
         placeholder={placeholder}
         value={currentValue}
         onChange={onChange || ((e) => setInternalVal(e.target.value))}
-        className="flex-1 bg-transparent text-[20px] font-medium text-white placeholder-zinc-400 outline-none"
+        className="top-search-input flex-1 min-w-0 bg-transparent outline-none"
       />
     </div>
   );

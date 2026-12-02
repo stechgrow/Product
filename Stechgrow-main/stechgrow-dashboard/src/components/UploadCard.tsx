@@ -43,7 +43,7 @@ export default function UploadCard({
         type="button"
         onClick={handleClick}
         aria-label="Upload files"
-        className={`w-[170px] h-[86px] bg-[#1E1E1E] rounded-[20px] border border-white/5 shadow-md flex items-center px-[26px] gap-[30px] text-white hover:bg-[#252525] active:scale-95 transition-all select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#6200FF]/40 ${className}`}
+        className={`upload-card h-12 shrink-0 bg-[#1E1E1E] rounded-[20px] border border-white/5 shadow-md flex items-center px-3 gap-2 text-white hover:bg-[#252525] active:scale-95 transition-all select-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#6200FF]/40 ${className}`}
         {...props}
       >
         <svg
@@ -64,7 +64,7 @@ export default function UploadCard({
           />
         </svg>
 
-        <span className="text-[20px] font-medium text-white whitespace-nowrap">
+        <span className="upload-label whitespace-nowrap">
           Upload
         </span>
       </button>

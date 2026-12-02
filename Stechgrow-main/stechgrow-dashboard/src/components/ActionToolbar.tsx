@@ -1,18 +1,28 @@
+import { useEffect, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
+import { chartContents } from './BusinessSummary';
+
+export type DashboardPeriod = 'week' | 'month' | 'year';
+const periods: { value: DashboardPeriod; label: string }[] = [
+  { value: 'week', label: 'Last week data' },
+  { value: 'month', label: 'Last month data' },
+  { value: 'year', label: 'Last year data' },
+];
 import InfoButton from './InfoButton';
 
 export interface ActionToolbarProps {
   className?: string;
-  onFilterClick?: () => void;
-  onSortClick?: () => void;
+  period: DashboardPeriod | null;
+  onPeriodChange: (period: DashboardPeriod) => void;
+  onChartSelect: (title: string) => void;
   onRefreshClick?: () => void;
   onInfoClick?: () => void;
 }
 
 const btnClass =
-  'w-[62px] h-[62px] bg-[#1E1E1E] rounded-[10px] flex items-center justify-center shrink-0 text-white transition-all hover:bg-[#2A2A2A] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6200FF]';
+  'w-10 h-10 bg-[#1E1E1E] rounded-[10px] flex items-center justify-center shrink-0 text-white transition-all hover:bg-[#2A2A2A] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6200FF]';
 
-export function SlidersButton({
+function SlidersButton({
   className = '',
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -42,14 +52,14 @@ export function SlidersButton({
   );
 }
 
-export function SortButton({
+function SortButton({
   className = '',
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      aria-label="Sort"
+      aria-label="Table contents"
       className={`${btnClass} ${className}`}
       {...props}
     >
@@ -71,7 +81,7 @@ export function SortButton({
   );
 }
 
-export function RefreshButton({
+function RefreshButton({
   className = '',
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -96,18 +106,53 @@ export function RefreshButton({
 }
 
 export default function ActionToolbar({
-  className = '',
-  onFilterClick,
-  onSortClick,
-  onRefreshClick,
-  onInfoClick,
+  className = '', period, onPeriodChange, onChartSelect,
+  onRefreshClick, onInfoClick,
 }: ActionToolbarProps) {
+  const [open, setOpen] = useState<'filter' | 'contents' | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const filterTrigger = useRef<HTMLDivElement>(null);
+  const contentsTrigger = useRef<HTMLDivElement>(null);
+  function closeAndFocus(which: 'filter' | 'contents') {
+    setOpen(null);
+    (which === 'filter' ? filterTrigger : contentsTrigger).current?.querySelector('button')?.focus();
+  }
+  useEffect(() => {
+    if (!open) return;
+    function outside(event: PointerEvent) {
+      if (!root.current?.contains(event.target as Node)) setOpen(null);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(null);
+        (open === 'filter' ? filterTrigger : contentsTrigger).current?.querySelector('button')?.focus();
+      }
+    }
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
   return (
-    <div className={`flex items-center gap-4 ${className}`}>
-      <SlidersButton onClick={onFilterClick} />
-      <SortButton onClick={onSortClick} />
-      <RefreshButton onClick={onRefreshClick} />
-      <InfoButton onInfoClick={onInfoClick} />
+    <div ref={root} className={`action-toolbar flex items-center gap-2 ${className}`}>
+      <div ref={filterTrigger} className="toolbar-dropdown-anchor">
+        <SlidersButton aria-label="Filter" aria-expanded={open === 'filter'} aria-controls={open === 'filter' ? 'date-filter-panel' : undefined} onClick={() => setOpen(v => v === 'filter' ? null : 'filter')} />
+        {open === 'filter' && <div id="date-filter-panel" className="toolbar-dropdown date-dropdown" role="group" aria-label="Show dashboard by">
+          <h2>Show dashboard by</h2>
+          {periods.map(item => <button key={item.value} type="button" aria-pressed={period === item.value} onClick={() => { onPeriodChange(item.value); closeAndFocus('filter'); }}>{item.label}{period === item.value && <span className="period-check" aria-hidden="true">✓</span>}</button>)}
+        </div>}
+      </div>
+      <div ref={contentsTrigger} className="toolbar-dropdown-anchor">
+        <SortButton aria-expanded={open === 'contents'} aria-controls={open === 'contents' ? 'table-contents-panel' : undefined} onClick={() => setOpen(v => v === 'contents' ? null : 'contents')} />
+        {open === 'contents' && <div id="table-contents-panel" className="toolbar-dropdown contents-dropdown" role="group" aria-label="Table contents">
+          <h2>Table contents</h2>
+          {chartContents.map(item => <button key={item.title} type="button" onClick={() => { setOpen(null); onChartSelect(item.title); }}>{item.label}</button>)}
+        </div>}
+      </div>
+      <RefreshButton onClick={() => { setOpen(null); onRefreshClick?.(); }} />
+      <InfoButton onInfoClick={() => { setOpen(null); onInfoClick?.(); }} />
     </div>
   );
 }
