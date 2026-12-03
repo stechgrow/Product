@@ -103,6 +103,7 @@ const BOTTOM_NAV_ITEMS = [
 export const Sidebar = ({
   activeItem: controlledActiveItem,
   onItemSelect,
+  theme = 'dark',
   className = ''
 }) => {
   const [internalActiveItem, setInternalActiveItem] = useState(null);
@@ -119,7 +120,9 @@ export const Sidebar = ({
     : BOTTOM_NAV_ITEMS;
 
   const handleItemClick = (id) => {
-    setInternalActiveItem(id);
+    if (id !== 'theme') {
+      setInternalActiveItem(id);
+    }
     if (onItemSelect) {
       onItemSelect(id);
     }
@@ -199,6 +202,14 @@ export const Sidebar = ({
               iconSize={item.iconSize}
               isActive={currentActive === item.id}
               className={item.id === 'risk-detection-health' ? 'sidebar-nav-item-risk' : ''}
+              title={
+                item.id === 'theme'
+                  ? theme === 'dark'
+                    ? 'Switch to Light Theme'
+                    : 'Switch to Dark Theme'
+                  : item.label
+              }
+              ariaPressed={item.id === 'theme' ? theme === 'light' : undefined}
               onClick={() => handleItemClick(item.id)}
             />
           ))}
@@ -217,6 +228,14 @@ export const Sidebar = ({
               iconSize={item.iconSize}
               isActive={currentActive === item.id}
               className={item.id === 'risk-detection-health' ? 'sidebar-nav-item-risk' : ''}
+              title={
+                item.id === 'theme'
+                  ? theme === 'dark'
+                    ? 'Switch to Light Theme'
+                    : 'Switch to Dark Theme'
+                  : item.label
+              }
+              ariaPressed={item.id === 'theme' ? theme === 'light' : undefined}
               onClick={() => handleItemClick(item.id)}
             />
           ))}

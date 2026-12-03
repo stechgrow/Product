@@ -23,7 +23,7 @@ const DEFAULT_COL_CLASSES = [
   'col-units',
 ];
 
-export const ChevronDownIcon = ({ size = 16, color = '#FFFFFF', className = '' }) => (
+export const ChevronDownIcon = ({ size = 16, color = 'currentColor', className = '' }) => (
   <svg
     width={size}
     height={size}
@@ -101,7 +101,7 @@ export function DataPreview({
         <span>{isExpanded ? 'Show Less' : 'View All'}</span>
         <ChevronDownIcon
           size={14}
-          color="#FFFFFF"
+          color="currentColor"
           className={`data-preview-chevron ${isExpanded ? 'rotated' : ''}`}
         />
       </button>

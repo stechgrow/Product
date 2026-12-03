@@ -10,8 +10,9 @@
   height: 927.14px;
   min-width: 1500px;
   min-height: 927.14px;
-  background-color: #161616;
+  background-color: var(--stechgrow-panel-bg);
   border-radius: 20px;
+  box-shadow: var(--stechgrow-panel-shadow);
   margin: 26.82px 20px 20.04px 20px;
   box-sizing: border-box;
   font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -48,7 +49,7 @@
   font-size: 32px;
   font-weight: 500;
   line-height: 38px;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -67,7 +68,7 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 24px;
-  color: #A7A7A7;
+  color: var(--stechgrow-text-secondary);
   white-space: nowrap;
   margin: 0;
   padding: 0;
@@ -80,7 +81,7 @@
   top: 29.80px;
   width: 127px;
   height: 44px;
-  background-color: rgba(0, 140, 58, 0.3);
+  background-color: var(--stechgrow-status-bg);
   border-radius: 57px;
   display: flex;
   align-items: center;
@@ -88,7 +89,7 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #63FFB3;
+  color: var(--stechgrow-status-text);
   line-height: 1;
   box-sizing: border-box;
 }
@@ -101,18 +102,18 @@
 .dataset-action-btn {
   position: absolute;
   height: 62.77px;
-  background-color: #1E1E1E;
+  background-color: var(--stechgrow-action-btn-bg);
   border-radius: 10px;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--stechgrow-toolbar-shadow);
   font-family: 'Urbanist', sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   transition: background-color 0.2s ease, transform 0.15s ease;
   box-sizing: border-box;
   padding: 0;
@@ -120,7 +121,7 @@
 }
 
 .dataset-action-btn:hover {
-  background-color: #282828;
+  background-color: var(--stechgrow-action-btn-hover);
 }
 
 .dataset-action-btn:active {
@@ -158,7 +159,7 @@
   top: 134.39px;
   width: 243.31px;
   height: 163.47px;
-  background-color: #111111;
+  background-color: var(--stechgrow-inner-card-bg);
   border-radius: 12px;
   padding: 20px 20px 18px 20px;
   display: flex;
@@ -198,7 +199,7 @@
 .stat-card-horizontal-divider {
   width: 100%;
   height: 0px;
-  border-bottom: 1px dotted #333333;
+  border-bottom: 1px dotted var(--stechgrow-divider-dotted);
   box-sizing: border-box;
 }
 
@@ -207,7 +208,7 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #818181;
+  color: var(--stechgrow-text-tertiary);
   line-height: 19px;
 }
 
@@ -215,7 +216,7 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 40px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   line-height: 48px;
   letter-spacing: -0.5px;
 }
@@ -231,7 +232,7 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   line-height: 19px;
 }
 

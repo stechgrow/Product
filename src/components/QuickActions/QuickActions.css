@@ -6,7 +6,7 @@
 .quick-actions-card {
   width: 445.15px;
   height: 334.39px;
-  background-color: #111111;
+  background-color: var(--stechgrow-inner-card-bg);
   border-radius: 12px;
   padding: 20px;
   box-sizing: border-box;
@@ -29,7 +29,7 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 24px;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
 }
 
 /* Buttons List */
@@ -43,9 +43,10 @@
 .quick-action-btn {
   width: 405.15px;
   height: 72px;
-  background-color: #0D0D0D;
+  background-color: var(--stechgrow-quick-btn-bg);
   border-radius: 10px;
   border: none;
+  box-shadow: var(--stechgrow-quick-btn-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,14 +57,14 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   line-height: 1;
   transition: background-color 0.2s ease, transform 0.15s ease;
   outline: none;
 }
 
 .quick-action-btn:hover {
-  background-color: #1A1A1A;
+  background-color: var(--stechgrow-quick-btn-hover);
 }
 
 .quick-action-btn:active {
@@ -77,9 +78,13 @@
   flex-shrink: 0;
 }
 
+.quick-action-btn-icon img {
+  filter: var(--stechgrow-quick-action-icon-filter);
+}
+
 .quick-action-btn-label {
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
 }

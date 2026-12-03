@@ -1,10 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import TopToolbar from './components/TopToolbar';
 import DatasetOverview from './components/DatasetOverview';
+import DashboardView from './components/DashboardView';
 import UploadModal from './components/UploadModal';
+import ShareModal from './components/ShareModal';
 import { createDefaultDataset } from './data/sampleDatasets';
-import { exportDatasetToFile } from './utils/datasetParser';
+import { exportDatasetToFile, downloadDatasetReport } from './utils/datasetParser';
 import './App.css';
 
 export function App() {
@@ -13,6 +15,14 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isPreviewExpanded, setIsPreviewExpanded] = useState(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [theme, setTheme] = useState('dark');
+  const [activeView, setActiveView] = useState('data-management');
+  const [activeSidebarItem, setActiveSidebarItem] = useState(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   const filteredRows = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -49,16 +59,51 @@ export function App() {
     exportDatasetToFile(activeDataset);
   };
 
+  const handleDownloadReport = () => {
+    downloadDatasetReport(activeDataset);
+  };
+
   const handleViewAllData = () => {
     setIsPreviewExpanded((prev) => !prev);
   };
 
+  const handleViewInDashboard = () => {
+    setActiveView('dashboard');
+    setActiveSidebarItem('dashboard');
+  };
+
+  const handleBackToDataManagement = () => {
+    setActiveView('data-management');
+    if (activeSidebarItem === 'dashboard') {
+      setActiveSidebarItem(null);
+    }
+  };
+
+  const handleSidebarItemSelect = (id) => {
+    if (id === 'theme') {
+      setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+      return;
+    }
+
+    setActiveSidebarItem(id);
+    if (id === 'dashboard') {
+      setActiveView('dashboard');
+    } else if (activeView === 'dashboard') {
+      setActiveView('data-management');
+    }
+  };
+
   return (
     <div className="stechgrow-os-layout">
-      <Sidebar />
+      <Sidebar
+        activeItem={activeSidebarItem}
+        onItemSelect={handleSidebarItemSelect}
+        theme={theme}
+      />
 
       <main className="stechgrow-main-viewport" aria-label="Main Content Area">
         <TopToolbar
+          onBack={activeView === 'dashboard' ? handleBackToDataManagement : undefined}
           onUploadClick={() => setIsUploadModalOpen(true)}
           searchQuery={searchQuery}
           onSearch={setSearchQuery}
@@ -66,20 +111,39 @@ export function App() {
           onRefresh={handleRefresh}
         />
 
-        <DatasetOverview
-          dataset={activeDataset}
-          filteredRows={filteredRows}
-          searchQuery={searchQuery}
-          isPreviewExpanded={isPreviewExpanded}
-          onDownload={handleDownload}
-          onViewAllData={handleViewAllData}
-        />
+        {activeView === 'dashboard' ? (
+          <DashboardView
+            dataset={activeDataset}
+            filteredRows={filteredRows}
+            searchQuery={searchQuery}
+            onBackToDataManagement={handleBackToDataManagement}
+            onDownloadReport={handleDownloadReport}
+          />
+        ) : (
+          <DatasetOverview
+            dataset={activeDataset}
+            filteredRows={filteredRows}
+            searchQuery={searchQuery}
+            isPreviewExpanded={isPreviewExpanded}
+            onShare={() => setIsShareModalOpen(true)}
+            onDownload={handleDownload}
+            onViewAllData={handleViewAllData}
+            onViewInDashboard={handleViewInDashboard}
+            onDownloadReport={handleDownloadReport}
+          />
+        )}
       </main>
 
       <UploadModal
         isOpen={isUploadModalOpen}
         onClose={() => setIsUploadModalOpen(false)}
         onDatasetLoaded={handleDatasetLoaded}
+      />
+
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        dataset={activeDataset}
       />
     </div>
   );

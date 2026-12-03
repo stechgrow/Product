@@ -6,7 +6,7 @@
 .file-info-card {
   width: 445.15px;
   height: 435px;
-  background-color: #111111;
+  background-color: var(--stechgrow-inner-card-bg);
   border-radius: 12px;
   padding: 20px;
   box-sizing: border-box;
@@ -29,7 +29,7 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 24px;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
 }
 
 /* File Preview Snippet */
@@ -66,7 +66,7 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 18px;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -79,7 +79,7 @@
   font-size: 12px;
   font-weight: 400;
   line-height: 15px;
-  color: #818181;
+  color: var(--stechgrow-text-tertiary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -105,7 +105,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 19px;
-  color: #818181;
+  color: var(--stechgrow-text-tertiary);
 }
 
 .file-info-value {
@@ -113,7 +113,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 19px;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -126,8 +126,8 @@
   justify-content: center;
   min-width: 86px;
   height: 26px;
-  background-color: rgba(0, 140, 58, 0.3);
-  color: #63FFB3;
+  background-color: var(--stechgrow-status-bg);
+  color: var(--stechgrow-status-text);
   font-family: 'Urbanist', sans-serif;
   font-size: 14px;
   font-weight: 500;

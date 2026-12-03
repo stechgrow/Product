@@ -35,14 +35,15 @@
   width: 86px;
   height: 86px;
   min-width: 86px;
-  background-color: #1E1E1E;
+  background-color: var(--stechgrow-bg);
+  color: var(--stechgrow-text-white);
   border-radius: 20px;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--stechgrow-toolbar-shadow);
   transition: background-color 0.2s ease, transform 0.15s ease;
   padding: 0;
   outline: none;
@@ -50,7 +51,7 @@
 }
 
 .toolbar-btn-back:hover {
-  background-color: #282828;
+  background-color: var(--stechgrow-surface-hover);
 }
 
 .toolbar-btn-back:active {
@@ -64,7 +65,8 @@
   width: 170px;
   height: 86px;
   min-width: 170px;
-  background-color: #1E1E1E;
+  background-color: var(--stechgrow-bg);
+  color: var(--stechgrow-text-white);
   border-radius: 20px;
   border: none;
   display: flex;
@@ -72,7 +74,7 @@
   justify-content: center;
   gap: 12px;
   cursor: pointer;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--stechgrow-toolbar-shadow);
   transition: background-color 0.2s ease, transform 0.15s ease;
   padding: 0 20px;
   outline: none;
@@ -81,7 +83,7 @@
 }
 
 .toolbar-btn-upload:hover {
-  background-color: #282828;
+  background-color: var(--stechgrow-surface-hover);
 }
 
 .toolbar-btn-upload:active {
@@ -92,7 +94,7 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   line-height: 1;
 }
 
@@ -102,19 +104,20 @@
 .toolbar-search-wrapper {
   width: 507px;
   height: 86px;
-  background-color: #1E1E1E;
+  background-color: var(--stechgrow-bg);
+  color: var(--stechgrow-toolbar-placeholder);
   border-radius: 20px;
   display: flex;
   align-items: center;
   padding: 0 24px;
   gap: 14px;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--stechgrow-toolbar-shadow);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
 }
 
 .toolbar-search-wrapper:focus-within {
-  box-shadow: 0px 4px 12px rgba(98, 0, 255, 0.2), 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 4px 12px rgba(98, 0, 255, 0.2), var(--stechgrow-toolbar-shadow);
 }
 
 .toolbar-search-input {
@@ -125,12 +128,12 @@
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   line-height: 24px;
 }
 
 .toolbar-search-input::placeholder {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--stechgrow-toolbar-placeholder);
   font-family: 'Urbanist', sans-serif;
   font-size: 16px;
   font-weight: 500;
@@ -173,14 +176,14 @@
   width: 86px;
   height: 86px;
   min-width: 86px;
-  background-color: #1E1E1E;
+  background-color: var(--stechgrow-bg);
   border-radius: 20px;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--stechgrow-toolbar-shadow);
   transition: background-color 0.2s ease, transform 0.15s ease;
   padding: 0;
   outline: none;
@@ -189,7 +192,7 @@
 
 .toolbar-btn-refresh:hover,
 .toolbar-btn-notification:hover {
-  background-color: #282828;
+  background-color: var(--stechgrow-surface-hover);
 }
 
 .toolbar-btn-refresh:active,

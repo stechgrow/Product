@@ -34,21 +34,21 @@ export const CollapseIcon = ({ size = 27.05, width, height }) => {
         width="18"
         height="18"
         rx="3.5"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M9 3V21"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M9 10H21"
-        stroke="#FFFFFF"
+        stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { analyzeDataset } from './datasetAnalytics';
 
 const SUPPORTED_EXTENSIONS = new Set(['csv', 'xlsx', 'xls', 'json']);
 
@@ -349,13 +350,7 @@ export function serializeDatasetForExport(dataset) {
   };
 }
 
-/**
- * Export the currently loaded dataset rows and columns as a downloadable CSV or JSON file.
- */
-export function exportDatasetToFile(dataset) {
-  if (!dataset || !dataset.rows || !dataset.columns) return;
-
-  const { content, mimeType, filename } = serializeDatasetForExport(dataset);
+function triggerBlobDownload(content, mimeType, filename) {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -365,4 +360,133 @@ export function exportDatasetToFile(dataset) {
   link.click();
   document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Export the currently loaded dataset rows and columns as a downloadable CSV or JSON file.
+ */
+export function exportDatasetToFile(dataset) {
+  if (!dataset || !dataset.rows || !dataset.columns) return;
+
+  const { content, mimeType, filename } = serializeDatasetForExport(dataset);
+  triggerBlobDownload(content, mimeType, filename);
+}
+
+/**
+ * Serialize a structured CSV report containing file metadata, statistics, column summaries, and rows.
+ */
+export function serializeDatasetReport(dataset, rowsOverride = null) {
+  if (!dataset || !Array.isArray(dataset.rows) || !Array.isArray(dataset.columns)) {
+    throw new Error('No dataset available to generate a report.');
+  }
+
+  const rowsToUse = Array.isArray(rowsOverride) ? rowsOverride : dataset.rows;
+  const analytics = analyzeDataset(dataset, rowsToUse);
+  const displayName =
+    dataset.fileInfo?.metadata?.find((m) => m.label === 'File Name')?.value ||
+    dataset.filename ||
+    'dataset';
+  const baseName = displayName
+    .replace(/\.[^.]+$/, '')
+    .trim()
+    .replace(/\s+/g, '_');
+
+  const lines = [];
+  const pushRow = (cells) => lines.push(cells.map(escapeCsvCell).join(','));
+
+  pushRow(['Stechgrow Dataset Report']);
+  pushRow(['Dataset Title', dataset.filename]);
+  pushRow(['Summary', dataset.subtitle]);
+  pushRow(['Status', dataset.status]);
+  pushRow(['Generated At', formatUploadTimestamp(new Date())]);
+  lines.push('');
+
+  pushRow(['File Information']);
+  for (const item of dataset.fileInfo?.metadata || []) {
+    pushRow([item.label, item.value]);
+  }
+  lines.push('');
+
+  pushRow(['Dataset Statistics']);
+  pushRow(['Metric', 'Value', 'Supporting Detail', 'Indicator']);
+  pushRow([
+    'Total Rows',
+    dataset.stats?.rows?.value ?? String(analytics.totalRows),
+    dataset.stats?.rows?.supportingText ?? '',
+    dataset.stats?.rows?.change ?? dataset.stats?.rows?.additionalValue ?? '',
+  ]);
+  pushRow([
+    'Total Columns',
+    dataset.stats?.columns?.value ?? String(analytics.totalColumns),
+    dataset.stats?.columns?.supportingText ?? '',
+    dataset.stats?.columns?.additionalValue ?? dataset.stats?.columns?.change ?? '',
+  ]);
+  pushRow([
+    'File Size',
+    dataset.stats?.fileSize?.value ?? '',
+    dataset.stats?.fileSize?.supportingText ?? '',
+    dataset.stats?.fileSize?.additionalValue ?? '',
+  ]);
+  pushRow([
+    'Data Quality',
+    dataset.stats?.quality?.value ?? '',
+    dataset.stats?.quality?.supportingText ?? '',
+    dataset.stats?.quality?.change ?? '',
+  ]);
+  lines.push('');
+
+  pushRow(['Column Profile', `(${analytics.totalRows} loaded rows analyzed)`]);
+  pushRow([
+    'Column',
+    'Type',
+    'Non-Empty Rows',
+    'Missing Rows',
+    'Completeness',
+    'Unique Values',
+    'Sum',
+    'Average',
+    'Min',
+    'Max',
+  ]);
+  for (const col of analytics.columnProfiles) {
+    pushRow([
+      col.name,
+      col.type,
+      col.filledCount,
+      col.missingCount,
+      col.completenessText,
+      col.uniqueCount,
+      col.numericSummary?.formattedSum ?? '',
+      col.numericSummary?.formattedAvg ?? '',
+      col.numericSummary?.formattedMin ?? '',
+      col.numericSummary?.formattedMax ?? '',
+    ]);
+  }
+  lines.push('');
+
+  pushRow(['Dataset Records']);
+  pushRow(['Row #', ...dataset.columns]);
+  rowsToUse.forEach((row, index) => {
+    pushRow([
+      row.__rowId ?? index + 1,
+      ...dataset.columns.map((col) => row[col] ?? ''),
+    ]);
+  });
+
+  return {
+    content: lines.join('\r\n'),
+    mimeType: 'text/csv;charset=utf-8;',
+    filename: `${baseName || 'Dataset'}_Report.csv`,
+  };
+}
+
+/**
+ * Download a structured CSV report for the active dataset.
+ */
+export function downloadDatasetReport(dataset, rowsOverride = null) {
+  if (!dataset || !dataset.rows || !dataset.columns) return null;
+
+  const { content, mimeType, filename } = serializeDatasetReport(dataset, rowsOverride);
+  triggerBlobDownload(content, mimeType, filename);
+  return filename;
 }

@@ -9,6 +9,8 @@ export const NavItem = ({
   iconSize,
   iconWidth,
   iconHeight,
+  title,
+  ariaPressed,
   className = ''
 }) => {
   return (
@@ -17,8 +19,9 @@ export const NavItem = ({
       className={`sidebar-nav-item ${isActive ? 'active' : ''} ${className}`}
       onClick={onClick}
       style={{ '--nav-item-gap': `${gap}px` }}
-      title={label}
+      title={title ?? label}
       aria-label={label}
+      {...(ariaPressed !== undefined ? { 'aria-pressed': ariaPressed } : {})}
     >
       <span className="sidebar-nav-item-icon">
         <Icon

@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: rgba(0, 0, 0, 0.72);
+  background-color: var(--stechgrow-modal-backdrop);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -14,13 +14,13 @@
 .upload-modal-card {
   width: 620px;
   max-width: 100%;
-  background-color: #161616;
-  border: 1px solid #2B2B2B;
+  background-color: var(--stechgrow-panel-bg);
+  border: 1px solid var(--stechgrow-border-subtle);
   border-radius: 20px;
   padding: 28px;
   box-sizing: border-box;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-  color: #FFFFFF;
+  box-shadow: var(--stechgrow-modal-shadow);
+  color: var(--stechgrow-text-white);
 }
 
 .upload-modal-header {
@@ -36,7 +36,7 @@
   font-size: 24px;
   font-weight: 600;
   line-height: 28px;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
 }
 
 .upload-modal-subtitle {
@@ -44,7 +44,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: #A7A7A7;
+  color: var(--stechgrow-text-secondary);
 }
 
 .upload-modal-close {
@@ -52,8 +52,8 @@
   height: 36px;
   border-radius: 10px;
   border: none;
-  background-color: #1E1E1E;
-  color: #FFFFFF;
+  background-color: var(--stechgrow-action-btn-bg);
+  color: var(--stechgrow-text-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,12 +63,12 @@
 }
 
 .upload-modal-close:hover {
-  background-color: #2B2B2B;
+  background-color: var(--stechgrow-action-btn-hover);
 }
 
 .upload-dropzone {
-  background-color: #111111;
-  border: 1.5px dashed #333333;
+  background-color: var(--stechgrow-inner-card-bg);
+  border: 1.5px dashed var(--stechgrow-dropzone-border);
   border-radius: 14px;
   padding: 32px 24px;
   display: flex;
@@ -79,7 +79,7 @@
 }
 
 .upload-dropzone.dragging {
-  border-color: #8A4CF5;
+  border-color: var(--stechgrow-accent-purple);
   background-color: rgba(138, 76, 245, 0.08);
 }
 
@@ -87,7 +87,8 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background-color: #1E1E1E;
+  background-color: var(--stechgrow-action-btn-bg);
+  color: var(--stechgrow-text-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,14 +99,14 @@
   margin: 0 0 6px 0;
   font-size: 16px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
 }
 
 .upload-dropzone-secondary {
   margin: 0 0 18px 0;
   font-size: 13px;
   font-weight: 400;
-  color: #818181;
+  color: var(--stechgrow-text-tertiary);
 }
 
 .upload-browse-btn {
@@ -135,9 +136,9 @@
   margin-top: 14px;
   padding: 10px 14px;
   border-radius: 10px;
-  background-color: rgba(239, 68, 68, 0.14);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #FCA5A5;
+  background-color: var(--stechgrow-error-bg);
+  border: 1px solid var(--stechgrow-error-border);
+  color: var(--stechgrow-error-text);
   font-size: 13px;
   font-weight: 500;
 }
@@ -149,7 +150,7 @@
 .upload-samples-heading {
   font-size: 14px;
   font-weight: 500;
-  color: #A7A7A7;
+  color: var(--stechgrow-text-secondary);
   margin-bottom: 12px;
 }
 
@@ -161,8 +162,8 @@
 
 .upload-sample-card {
   width: 100%;
-  background-color: #111111;
-  border: 1px solid #262626;
+  background-color: var(--stechgrow-inner-card-bg);
+  border: 1px solid var(--stechgrow-sample-border);
   border-radius: 12px;
   padding: 12px 16px;
   display: flex;
@@ -176,8 +177,8 @@
 }
 
 .upload-sample-card:hover:not(:disabled) {
-  background-color: #1A1A1A;
-  border-color: #3A3A3A;
+  background-color: var(--stechgrow-sample-hover-bg);
+  border-color: var(--stechgrow-sample-hover-border);
 }
 
 .upload-sample-top {
@@ -191,14 +192,14 @@
 .upload-sample-title {
   font-size: 15px;
   font-weight: 500;
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
 }
 
 .upload-sample-badge {
   font-size: 12px;
   font-weight: 500;
-  color: #63FFB3;
-  background-color: rgba(0, 140, 58, 0.3);
+  color: var(--stechgrow-status-text);
+  background-color: var(--stechgrow-status-bg);
   border-radius: 57px;
   padding: 3px 10px;
   white-space: nowrap;
@@ -207,5 +208,5 @@
 .upload-sample-desc {
   font-size: 13px;
   font-weight: 400;
-  color: #818181;
+  color: var(--stechgrow-text-tertiary);
 }

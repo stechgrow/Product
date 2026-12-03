@@ -4,18 +4,6 @@
    ========================================================================== */
 
 :root {
-  --stechgrow-bg: #1e1e1e;
-  --stechgrow-canvas-bg: #0d0d0d;
-  --stechgrow-accent-purple: #8a4cf5;
-  --stechgrow-accent-dark-purple: #6c28d9;
-  --stechgrow-text-white: #ffffff;
-  --stechgrow-text-muted: rgba(255, 255, 255, 0.5);
-  --stechgrow-text-placeholder: rgba(255, 255, 255, 0.6);
-  --stechgrow-search-bg: #2C2C2C;
-  --stechgrow-search-border: transparent;
-  --stechgrow-search-border-focus: rgba(138, 76, 245, 0.6);
-  --stechgrow-item-hover-bg: rgba(255, 255, 255, 0.06);
-  --stechgrow-item-active-bg: rgba(138, 76, 245, 0.12);
   --stechgrow-sidebar-width: 360px;
   --stechgrow-card-radius: 20px;
 }
@@ -47,6 +35,7 @@
   min-height: 192px;
   background-color: var(--stechgrow-bg);
   border-radius: var(--stechgrow-card-radius);
+  box-shadow: var(--stechgrow-panel-shadow);
   padding: 33.77px 17.84px 20px 22px;
   box-sizing: border-box;
   display: flex;
@@ -146,14 +135,14 @@
 .sidebar-search-wrapper:focus-within {
   border-color: var(--stechgrow-search-border-focus);
   box-shadow: 0 0 0 3px rgba(138, 76, 245, 0.15);
-  background-color: #171717;
+  background-color: var(--stechgrow-search-focus-bg);
 }
 
 .sidebar-search-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--stechgrow-text-placeholder);
   margin-right: 16px;
   flex-shrink: 0;
   transition: color 0.2s ease;
@@ -190,6 +179,7 @@
   min-height: 828px;
   background-color: var(--stechgrow-bg);
   border-radius: var(--stechgrow-card-radius);
+  box-shadow: var(--stechgrow-panel-shadow);
   /* Exact Figma Paddings: Top 34px, Left 40px, Right 24px, Bottom 48px */
   padding: 34px 24px 48px 40px;
   box-sizing: border-box;
@@ -291,7 +281,7 @@ button.sidebar-nav-item.sidebar-nav-item-risk,
 
 /* Hover State */
 .sidebar-nav-item:hover .sidebar-nav-item-label {
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   opacity: 0.85;
 }
 
@@ -305,7 +295,7 @@ button.sidebar-nav-item.sidebar-nav-item-risk,
 }
 
 .sidebar-nav-item.active .sidebar-nav-item-label {
-  color: #FFFFFF;
+  color: var(--stechgrow-text-white);
   font-weight: 600;
 }
 
