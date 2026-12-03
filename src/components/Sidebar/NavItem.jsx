@@ -6,6 +6,9 @@ export const NavItem = ({
   isActive = false,
   onClick,
   gap = 28,
+  iconSize,
+  iconWidth,
+  iconHeight,
   className = ''
 }) => {
   return (
@@ -18,7 +21,11 @@ export const NavItem = ({
       aria-label={label}
     >
       <span className="sidebar-nav-item-icon">
-        <Icon size={24} />
+        <Icon
+          {...(iconWidth ? { width: iconWidth } : {})}
+          {...(iconHeight ? { height: iconHeight } : {})}
+          {...(iconSize ? { size: iconSize } : {})}
+        />
       </span>
       <span className="sidebar-nav-item-label">{label}</span>
     </button>
@@ -26,3 +33,4 @@ export const NavItem = ({
 };
 
 export default NavItem;
+

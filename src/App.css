@@ -9,5 +9,10 @@
 .stechgrow-main-viewport {
   flex: 1;
   min-height: 100vh;
+  min-width: 1540px;
   background-color: transparent;
+  display: flex;
+  flex-direction: column;
 }
+
+

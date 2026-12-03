@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Stechgrow OS - File Information Panel Styles
+   Exact Figma 1920x1080 Recreation
+   ========================================================================== */
+
+.file-info-card {
+  width: 445.15px;
+  height: 435px;
+  background-color: #111111;
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.file-info-header {
+  margin: 0 0 38px 0;
+  padding: 0;
+}
+
+.file-info-title {
+  margin: 0;
+  padding: 0;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #FFFFFF;
+}
+
+/* File Preview Snippet */
+.file-info-snippet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.file-info-snippet-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background-color: #009F52;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.file-info-snippet-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.file-info-snippet-name {
+  margin: 0;
+  padding: 0;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-info-snippet-sub {
+  margin: 0;
+  padding: 0;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  color: #818181;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Metadata List */
+.file-info-metadata-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-info-row {
+  display: flex;
+  align-items: center;
+  height: 39px;
+  box-sizing: border-box;
+}
+
+.file-info-label {
+  width: 130px;
+  min-width: 130px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+  color: #818181;
+}
+
+.file-info-value {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status Badge */
+.file-info-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;
+  height: 26px;
+  background-color: rgba(0, 140, 58, 0.3);
+  color: #63FFB3;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  border-radius: 57px;
+  padding: 4px 10px;
+  box-sizing: border-box;
+}

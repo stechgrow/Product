@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Stechgrow OS - Main Dataset Panel & Header & Statistics Cards
+   Exact Figma 1920x1080 Dimensions and Coordinates
+   ========================================================================== */
+
+/* Main dataset panel: 1500px x 927.14px, #161616, R: 20px */
+.dataset-overview-panel {
+  position: relative;
+  width: 1500px;
+  height: 927.14px;
+  min-width: 1500px;
+  min-height: 927.14px;
+  background-color: #161616;
+  border-radius: 20px;
+  margin: 26.82px 20px 20.04px 20px;
+  box-sizing: border-box;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Dataset Header Elements (File Icon, Title, Subtitle, Analyzed Badge)
+   -------------------------------------------------------------------------- */
+
+/* File icon: 78.28px x 78.29px, X: 422.41 (rel 22.41), Y: 162.62 (rel 29.80) */
+.dataset-file-icon {
+  position: absolute;
+  left: 22.41px;
+  top: 29.80px;
+  width: 78.28px;
+  height: 78.29px;
+  background-color: #009F52;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Dataset title: X: 520.69 (rel 120.69), Y: 165.44 (rel 32.62), W: 648px, H: 38px */
+.dataset-title {
+  position: absolute;
+  left: 120.69px;
+  top: 32.62px;
+  width: 648px;
+  height: 38px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 38px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dataset subtitle: X: 520.69 (rel 120.69), Y: 214.08 (rel 81.26), W: 500px, H: 24px */
+.dataset-subtitle {
+  position: absolute;
+  left: 120.69px;
+  top: 81.26px;
+  width: 500px;
+  height: 24px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #A7A7A7;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
+/* Analyzed badge: X: 1207.41 (rel 807.41), Y: 162.62 (rel 29.80), W: 127px, H: 44px */
+.dataset-analyzed-badge {
+  position: absolute;
+  left: 807.41px;
+  top: 29.80px;
+  width: 127px;
+  height: 44px;
+  background-color: rgba(0, 140, 58, 0.3);
+  border-radius: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #63FFB3;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Upper-Right Action Buttons: Share, Download, More
+   -------------------------------------------------------------------------- */
+
+/* Common action button styling */
+.dataset-action-btn {
+  position: absolute;
+  height: 62.77px;
+  background-color: #1E1E1E;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  box-sizing: border-box;
+  padding: 0;
+  outline: none;
+}
+
+.dataset-action-btn:hover {
+  background-color: #282828;
+}
+
+.dataset-action-btn:active {
+  transform: scale(0.98);
+}
+
+/* Share: X: 1443.39 (rel 1043.39), Y: 175.23 (rel 42.41), W: 157.8px */
+.dataset-btn-share {
+  left: 1043.39px;
+  top: 42.41px;
+  width: 157.80px;
+  gap: 12px;
+}
+
+/* Download: X: 1612.21 (rel 1212.21), Y: 175.23 (rel 42.41), W: 201.79px */
+.dataset-btn-download {
+  left: 1212.21px;
+  top: 42.41px;
+  width: 201.79px;
+  gap: 12px;
+}
+
+/* More: X: 1823.52 (rel 1423.52), Y: 175.23 (rel 42.41), W: 65.02px */
+.dataset-btn-more {
+  left: 1423.52px;
+  top: 42.41px;
+  width: 65.02px;
+}
+
+/* --------------------------------------------------------------------------
+   Four Statistics Cards: 243.31px x 163.47px, Y: 267.21 (rel 134.39)
+   -------------------------------------------------------------------------- */
+.dataset-stat-card {
+  position: absolute;
+  top: 134.39px;
+  width: 243.31px;
+  height: 163.47px;
+  background-color: #111111;
+  border-radius: 12px;
+  padding: 20px 20px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* Card 1: X: 417.06 (rel 17.06) */
+.stat-card-rows {
+  left: 17.06px;
+}
+
+/* Card 2: X: 670.37 (rel 270.37) */
+.stat-card-columns {
+  left: 270.37px;
+}
+
+/* Card 3: X: 923.69 (rel 523.69) */
+.stat-card-filesize {
+  left: 523.69px;
+}
+
+/* Card 4: X: 1177 (rel 777.00) */
+.stat-card-quality {
+  left: 777.00px;
+}
+
+/* Card Header & Horizontal Dotted Divider */
+.stat-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.stat-card-horizontal-divider {
+  width: 100%;
+  height: 0px;
+  border-bottom: 1px dotted #333333;
+  box-sizing: border-box;
+}
+
+/* Card Typography */
+.stat-card-label {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #818181;
+  line-height: 19px;
+}
+
+.stat-card-value {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 40px;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 48px;
+  letter-spacing: -0.5px;
+}
+
+.stat-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-card-supporting {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 19px;
+}
+
+.stat-card-change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.stat-card-additional {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: File Information and Quick Actions Panels
+   Exact Figma coordinates: Left 1043.39px, Top 134.39px, Width 445.15px, Height 780.93px
+   -------------------------------------------------------------------------- */
+.dataset-right-column {
+  position: absolute;
+  left: 1043.39px;
+  top: 134.39px;
+  width: 445.15px;
+  height: 780.93px;
+  display: flex;
+  flex-direction: column;
+  gap: 11.54px;
+  box-sizing: border-box;
+}
+

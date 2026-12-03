@@ -23,43 +23,53 @@ const MAIN_NAV_ITEMS = [
     id: 'dashboard',
     label: 'Dashboard',
     icon: DashboardIcon,
-    gap: 30
+    gap: 30,
+    iconWidth: 27.05,
+    iconHeight: 27.05
   },
   {
     id: 'exploratory-data-analysis',
     label: 'Exploratory Data Analysis',
     icon: ExploratoryDataAnalysisIcon,
-    gap: 30
+    gap: 30,
+    iconSize: 24
   },
   {
     id: 'data-analysis',
     label: 'Data Analysis',
     icon: DataAnalysisIcon,
-    gap: 30
+    gap: 30,
+    iconSize: 24
   },
   {
     id: 'risk-detection-health',
     label: 'Risk Detection & Health',
     icon: RiskDetectionHealthIcon,
-    gap: 25
+    gap: 25,
+    iconWidth: 28,
+    iconHeight: 29
   },
   {
     id: 'advisory-recommendation',
     label: 'Advisory Recommendation',
     icon: AdvisoryRecommendationIcon,
-    gap: 28
+    gap: 28,
+    iconSize: 24
   },
   {
     id: 'report',
     label: 'Report',
     icon: ReportIcon,
-    gap: 28
+    gap: 28,
+    iconSize: 24
   },
   {
     id: 'employee-dashboard',
     label: 'Employee Dashboard',
     icon: EmployeeDashboardIcon,
-    gap: 25
+    gap: 25,
+    iconWidth: 27.05,
+    iconHeight: 27.05
   }
 ];
 
@@ -95,11 +105,18 @@ export const Sidebar = ({
   onItemSelect,
   className = ''
 }) => {
-  const [internalActiveItem, setInternalActiveItem] = useState('dashboard');
+  const [internalActiveItem, setInternalActiveItem] = useState(null);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   const currentActive = controlledActiveItem ?? internalActiveItem;
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const visibleMainItems = normalizedSearch
+    ? MAIN_NAV_ITEMS.filter((item) => item.label.toLowerCase().includes(normalizedSearch))
+    : MAIN_NAV_ITEMS;
+  const visibleBottomItems = normalizedSearch
+    ? BOTTOM_NAV_ITEMS.filter((item) => item.label.toLowerCase().includes(normalizedSearch))
+    : BOTTOM_NAV_ITEMS;
 
   const handleItemClick = (id) => {
     setInternalActiveItem(id);
@@ -112,6 +129,17 @@ export const Sidebar = ({
     setIsCollapsed((prev) => !prev);
   };
 
+  const handleSearchKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      const firstMatch = visibleMainItems[0] || visibleBottomItems[0];
+      if (firstMatch) {
+        handleItemClick(firstMatch.id);
+      }
+    } else if (e.key === 'Escape' && searchQuery) {
+      setSearchQuery('');
+    }
+  };
+
   return (
     <aside
       className={`stechgrow-sidebar ${isCollapsed ? 'collapsed' : ''} ${className}`}
@@ -122,7 +150,7 @@ export const Sidebar = ({
         {/* Header: Logo + Brand Name + Collapse Icon */}
         <div className="sidebar-brand-header">
           <div className="sidebar-brand-identity">
-            <StechgrowLogo size={36} />
+            <StechgrowLogo size={43.85} width={43.85} height={43.85} />
             <span className="sidebar-brand-title">Stechgrow</span>
           </div>
 
@@ -133,7 +161,7 @@ export const Sidebar = ({
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            <CollapseIcon size={27} />
+            <CollapseIcon size={27.05} width={27.05} height={27.05} />
           </button>
         </div>
 
@@ -141,7 +169,7 @@ export const Sidebar = ({
         <div className="sidebar-search-container">
           <div className="sidebar-search-wrapper">
             <span className="sidebar-search-icon">
-              <SearchIcon size={18} />
+              <SearchIcon size={22} />
             </span>
             <input
               type="text"
@@ -149,6 +177,7 @@ export const Sidebar = ({
               placeholder="AI Quick Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleSearchKeyDown}
               aria-label="AI Quick Search"
             />
           </div>
@@ -159,13 +188,17 @@ export const Sidebar = ({
       <div className="sidebar-nav-card">
         {/* Upper Navigation Items */}
         <nav className="sidebar-nav-group sidebar-nav-main" aria-label="Main menu">
-          {MAIN_NAV_ITEMS.map((item) => (
+          {visibleMainItems.map((item) => (
             <NavItem
               key={item.id}
               icon={item.icon}
               label={item.label}
               gap={item.gap}
+              iconWidth={item.iconWidth}
+              iconHeight={item.iconHeight}
+              iconSize={item.iconSize}
               isActive={currentActive === item.id}
+              className={item.id === 'risk-detection-health' ? 'sidebar-nav-item-risk' : ''}
               onClick={() => handleItemClick(item.id)}
             />
           ))}
@@ -173,13 +206,17 @@ export const Sidebar = ({
 
         {/* Bottom Navigation Items */}
         <nav className="sidebar-nav-group sidebar-nav-bottom" aria-label="Secondary menu">
-          {BOTTOM_NAV_ITEMS.map((item) => (
+          {visibleBottomItems.map((item) => (
             <NavItem
               key={item.id}
               icon={item.icon}
               label={item.label}
               gap={item.gap}
+              iconWidth={item.iconWidth}
+              iconHeight={item.iconHeight}
+              iconSize={item.iconSize}
               isActive={currentActive === item.id}
+              className={item.id === 'risk-detection-health' ? 'sidebar-nav-item-risk' : ''}
               onClick={() => handleItemClick(item.id)}
             />
           ))}
@@ -190,3 +227,4 @@ export const Sidebar = ({
 };
 
 export default Sidebar;
+

@@ -1,0 +1,211 @@
+.upload-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.upload-modal-card {
+  width: 620px;
+  max-width: 100%;
+  background-color: #161616;
+  border: 1px solid #2B2B2B;
+  border-radius: 20px;
+  padding: 28px;
+  box-sizing: border-box;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+}
+
+.upload-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.upload-modal-title {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #FFFFFF;
+}
+
+.upload-modal-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #A7A7A7;
+}
+
+.upload-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background-color: #1E1E1E;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.upload-modal-close:hover {
+  background-color: #2B2B2B;
+}
+
+.upload-dropzone {
+  background-color: #111111;
+  border: 1.5px dashed #333333;
+  border-radius: 14px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.upload-dropzone.dragging {
+  border-color: #8A4CF5;
+  background-color: rgba(138, 76, 245, 0.08);
+}
+
+.upload-dropzone-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: #1E1E1E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.upload-dropzone-primary {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.upload-dropzone-secondary {
+  margin: 0 0 18px 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #818181;
+}
+
+.upload-browse-btn {
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(139.25deg, #6200FF 11.35%, #8A4CF5 95.36%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.upload-browse-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.upload-browse-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.upload-modal-error {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #FCA5A5;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.upload-samples-section {
+  margin-top: 22px;
+}
+
+.upload-samples-heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: #A7A7A7;
+  margin-bottom: 12px;
+}
+
+.upload-samples-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload-sample-card {
+  width: 100%;
+  background-color: #111111;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.upload-sample-card:hover:not(:disabled) {
+  background-color: #1A1A1A;
+  border-color: #3A3A3A;
+}
+
+.upload-sample-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.upload-sample-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.upload-sample-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: #63FFB3;
+  background-color: rgba(0, 140, 58, 0.3);
+  border-radius: 57px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.upload-sample-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: #818181;
+}

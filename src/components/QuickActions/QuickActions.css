@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Stechgrow OS - Quick Actions Panel Styles
+   Exact Figma 1920x1080 Recreation
+   ========================================================================== */
+
+.quick-actions-card {
+  width: 445.15px;
+  height: 334.39px;
+  background-color: #111111;
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.quick-actions-header {
+  margin: 0 0 34px 0;
+  padding: 0;
+}
+
+.quick-actions-title {
+  margin: 0;
+  padding: 0;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #FFFFFF;
+}
+
+/* Buttons List */
+.quick-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.quick-action-btn {
+  width: 405.15px;
+  height: 72px;
+  background-color: #0D0D0D;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  outline: none;
+}
+
+.quick-action-btn:hover {
+  background-color: #1A1A1A;
+}
+
+.quick-action-btn:active {
+  transform: scale(0.99);
+}
+
+.quick-action-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-action-btn-label {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+}

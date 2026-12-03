@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Stechgrow OS - Data Management Top Toolbar Styles
+   Matches Figma Data Management Screen (1920 x 1080 Reference Frame)
+   ========================================================================== */
+
+.stechgrow-top-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 86px;
+  margin: 20px 20px 0 20px;
+  box-sizing: border-box;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* Left controls cluster: Back button, Upload button, Search bar */
+.toolbar-left-cluster {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Right controls cluster: AI button, Refresh, Notification, Profile */
+.toolbar-right-cluster {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Back Button (86px x 86px, R: 20px, Bg: #1E1E1E)
+   -------------------------------------------------------------------------- */
+.toolbar-btn-back {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  background-color: #1E1E1E;
+  border-radius: 20px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  padding: 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.toolbar-btn-back:hover {
+  background-color: #282828;
+}
+
+.toolbar-btn-back:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   Upload Button (170px x 86px, R: 20px, Bg: #1E1E1E)
+   -------------------------------------------------------------------------- */
+.toolbar-btn-upload {
+  width: 170px;
+  height: 86px;
+  min-width: 170px;
+  background-color: #1E1E1E;
+  border-radius: 20px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  padding: 0 20px;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.toolbar-btn-upload:hover {
+  background-color: #282828;
+}
+
+.toolbar-btn-upload:active {
+  transform: scale(0.98);
+}
+
+.toolbar-upload-text {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Search Bar (507px x 86px, R: 20px, Bg: #1E1E1E)
+   -------------------------------------------------------------------------- */
+.toolbar-search-wrapper {
+  width: 507px;
+  height: 86px;
+  background-color: #1E1E1E;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.toolbar-search-wrapper:focus-within {
+  box-shadow: 0px 4px 12px rgba(98, 0, 255, 0.2), 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.toolbar-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 24px;
+}
+
+.toolbar-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   AI Button (86px x 86px, R: 20px, Gradient Bg)
+   -------------------------------------------------------------------------- */
+.toolbar-btn-ai {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(139.25deg, #6200FF 11.35%, #F78434 95.36%);
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.15s ease;
+  padding: 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.toolbar-btn-ai:hover {
+  filter: brightness(1.1);
+}
+
+.toolbar-btn-ai:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   Refresh & Notification Buttons (86px x 86px, R: 20px, Bg: #1E1E1E)
+   -------------------------------------------------------------------------- */
+.toolbar-btn-refresh,
+.toolbar-btn-notification {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  background-color: #1E1E1E;
+  border-radius: 20px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  padding: 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.toolbar-btn-refresh:hover,
+.toolbar-btn-notification:hover {
+  background-color: #282828;
+}
+
+.toolbar-btn-refresh:active,
+.toolbar-btn-notification:active {
+  transform: scale(0.97);
+}
+
+.toolbar-btn-refresh.spinning svg {
+  animation: toolbar-spin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes toolbar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Profile Button (86px x 86px, complete Group 465 asset with built-in border/indicator/shadow)
+   -------------------------------------------------------------------------- */
+.toolbar-btn-profile {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  border-radius: 20px;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  box-sizing: border-box;
+  overflow: visible;
+  transition: transform 0.15s ease;
+}
+
+.toolbar-btn-profile:hover {
+  filter: brightness(1.05);
+}
+
+.toolbar-btn-profile:active {
+  transform: scale(0.97);
+}
+
+.toolbar-profile-avatar {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 94px;
+  height: 94px;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+}

@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Stechgrow OS - Data Preview Styles
+   Exact Figma 1920x1080 Recreation
+   ========================================================================== */
+
+/* Outer card: 1003.25px x 607.51px, #111111, R: 12px
+   Frame position: X: 417.06px, Y: 440.63px
+   Relative to Dataset Overview Panel (X: 400px, Y: 132.82px):
+   left: 17.06px, top: 307.81px */
+.data-preview-card {
+  position: absolute;
+  left: 17.06px;
+  top: 307.81px;
+  width: 1003.25px;
+  height: 607.51px;
+  background-color: #111111;
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Heading & Subtitle
+   -------------------------------------------------------------------------- */
+
+/* Heading: X: 437.66 (rel card: 20.60), Y: 460 (rel card: 19.37) */
+.data-preview-heading {
+  position: absolute;
+  left: 20.60px;
+  top: 19.37px;
+  width: 118px;
+  height: 24px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #FFFFFF;
+  margin: 0;
+  padding: 0;
+}
+
+/* Subtitle: X: 437.66 (rel card: 20.60), Y: 492 (rel card: 51.37) */
+.data-preview-subtitle {
+  position: absolute;
+  left: 20.60px;
+  top: 51.37px;
+  width: 220px;
+  height: 18px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #818181;
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   View All Button
+   X: 1269px (rel card: 851.94px), Y: 469.19px (rel card: 28.56px)
+   Width: 130.82px, Height: 39.89px, Background: #1E1E1E, R: 10px
+   -------------------------------------------------------------------------- */
+.data-preview-btn-view-all {
+  position: absolute;
+  left: 851.94px;
+  top: 28.56px;
+  width: 130.82px;
+  height: 39.89px;
+  background-color: #1E1E1E;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #FFFFFF;
+  cursor: pointer;
+  box-sizing: border-box;
+  padding: 0 14px;
+  outline: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.data-preview-btn-view-all:hover {
+  background-color: #282828;
+}
+
+.data-preview-btn-view-all:active {
+  transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   Table Container
+   X: 437.65px (rel card: 20.59px), Y: 533.63px (rel card: 93.00px)
+   Right inset: 18.89px, Bottom inset: 32.54px
+   Width: 963.77px, Height: 481.97px, Background: #111111
+   Border: 1px solid #2B2B2B, Border radius: 12px, Overflow: hidden
+   -------------------------------------------------------------------------- */
+.data-preview-table-container {
+  position: absolute;
+  left: 20.59px;
+  top: 93.00px;
+  width: 963.77px;
+  height: 481.97px;
+  background-color: #111111;
+  border: 1px solid #2B2B2B;
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Table & Column Layout (Table Layout Fixed)
+   -------------------------------------------------------------------------- */
+.data-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  box-sizing: border-box;
+  border-spacing: 0;
+}
+
+/* Table Header (Height: 63px, Bg: #1C1C1C, Border bottom: 1px solid #2B2B2B) */
+.data-preview-table thead tr {
+  height: 63px;
+  background-color: #1C1C1C;
+  border-bottom: 1px solid #2B2B2B;
+  box-sizing: border-box;
+}
+
+/* Table Body Rows */
+.data-preview-table tbody tr {
+  height: 46.06px;
+  border-bottom: 1px solid #2B2B2B;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+}
+
+.data-preview-table tbody tr:first-child {
+  height: 46.82px;
+}
+
+.data-preview-table tbody tr:last-child {
+  height: 47px;
+  border-bottom: none;
+}
+
+.data-preview-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Common cell typography */
+.data-preview-table th,
+.data-preview-table td {
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   Exact Column Widths & Alignments (Preserving Figma Text Positions)
+   Table inner left edge (inside 1px border): 417.06 + 20.59 + 1 = 438.65px
+   -------------------------------------------------------------------------- */
+
+/* Col 0: Row number (Target X: 462.46px, inner offset: 23.81px, with right vertical divider) */
+.data-preview-table th.col-num,
+.data-preview-table td.col-num {
+  width: 48px;
+  padding-left: 23.81px;
+  border-right: 1px solid #2B2B2B;
+  text-align: left;
+}
+
+/* Col 1: Date (Target X: 500.69px, inner offset: 62.04px preserved with 0.5px collapsed border) */
+.data-preview-table th.col-date,
+.data-preview-table td.col-date {
+  width: 142.33px;
+  padding-left: 13.54px;
+  text-align: left;
+}
+
+/* Col 2: Product (Target X: 628.98px, inner offset: 190.33px) */
+.data-preview-table th.col-product,
+.data-preview-table td.col-product {
+  width: 119.71px;
+  text-align: left;
+}
+
+/* Col 3: Category (Target X: 748.69px, inner offset: 310.04px) */
+.data-preview-table th.col-category,
+.data-preview-table td.col-category {
+  width: 132.59px;
+  text-align: left;
+}
+
+/* Col 4: Region (Target X: 881.28px, inner offset: 442.63px) */
+.data-preview-table th.col-region,
+.data-preview-table td.col-region {
+  width: 152.30px;
+  text-align: left;
+}
+
+/* Col 5: Sales (Target X: 1033.58px, inner offset: 594.93px) */
+.data-preview-table th.col-sales,
+.data-preview-table td.col-sales {
+  width: 118.40px;
+  text-align: left;
+}
+
+/* Col 6: Profit (Target X: 1151.98px, inner offset: 713.33px) */
+.data-preview-table th.col-profit,
+.data-preview-table td.col-profit {
+  width: 118.40px;
+  text-align: left;
+}
+
+/* Col 7: Units Sold (Target X: 1270.38px, inner offset: 831.73px) */
+.data-preview-table th.col-units,
+.data-preview-table td.col-units {
+  width: 130.04px;
+  text-align: left;
+}
+
+/* Functional modifiers for expanded / filtered / dynamic datasets */
+.data-preview-subtitle.dynamic {
+  width: auto;
+  max-width: 650px;
+  white-space: nowrap;
+}
+
+.data-preview-table-container.scrollable {
+  overflow: auto;
+}
+
+.data-preview-table.dynamic-cols {
+  table-layout: auto;
+  min-width: 100%;
+}
+
+.data-preview-table th.col-dynamic,
+.data-preview-table td.col-dynamic {
+  min-width: 120px;
+  padding: 0 16px;
+  text-align: left;
+}
+
+.data-preview-table td.data-preview-empty {
+  text-align: center;
+  color: #818181;
+  padding: 36px 16px;
+}
+
+.data-preview-chevron {
+  transition: transform 0.2s ease;
+}
+
+.data-preview-chevron.rotated {
+  transform: rotate(180deg);
+}

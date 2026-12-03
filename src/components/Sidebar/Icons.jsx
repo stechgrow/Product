@@ -1,75 +1,61 @@
 import React from 'react';
+import stechgrowLogoImg from '../../assets/stechgrow-logo.png';
 
-export const StechgrowLogo = ({ size = 38 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 38 38"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="stechgrow-logo-svg"
-  >
-    <rect width="38" height="38" rx="10" fill="url(#stechgrow-grad)" />
-    {/* Stylized Modern 'S' Symbol matching Stechgrow branding */}
-    <path
-      d="M24.5 11.5H16C14.067 11.5 12.5 13.067 12.5 15V15.5C12.5 17.433 14.067 19 16 19H22C23.933 19 25.5 20.567 25.5 22.5V23C25.5 24.933 23.933 26.5 22 26.5H13.5M16 11.5V14M22 24V26.5"
-      stroke="#FFFFFF"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+export const StechgrowLogo = ({ size = 43.85, width, height }) => {
+  const w = width ?? size;
+  const h = height ?? size;
+  return (
+    <img
+      src={stechgrowLogoImg}
+      alt="Stechgrow"
+      width={w}
+      height={h}
+      className="stechgrow-logo-svg"
+      draggable={false}
     />
-    <defs>
-      <linearGradient
-        id="stechgrow-grad"
-        x1="0"
-        y1="0"
-        x2="38"
-        y2="38"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="#8A4CF5" />
-        <stop offset="1" stopColor="#6C28D9" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+  );
+};
 
-export const CollapseIcon = ({ size = 27 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="sidebar-collapse-svg"
-  >
-    <rect
-      x="3"
-      y="3"
-      width="18"
-      height="18"
-      rx="3.5"
-      stroke="#FFFFFF"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M9 3V21"
-      stroke="#FFFFFF"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M9 10H21"
-      stroke="#FFFFFF"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const CollapseIcon = ({ size = 27.05, width, height }) => {
+  const w = width ?? size;
+  const h = height ?? size;
+  return (
+    <svg
+      width={w}
+      height={h}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="sidebar-collapse-svg"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="3.5"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 3V21"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 10H21"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 export const SearchIcon = ({ size = 18 }) => (
   <svg
@@ -98,41 +84,45 @@ export const SearchIcon = ({ size = 18 }) => (
   </svg>
 );
 
-export const DashboardIcon = ({ size = 24 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <rect
-      x="3"
-      y="3.5"
-      width="18"
-      height="17"
-      rx="3"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M3 9.5H21"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M9 9.5V20.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const DashboardIcon = ({ size = 27.05, width, height }) => {
+  const w = width ?? size;
+  const h = height ?? size;
+  return (
+    <svg
+      width={w}
+      height={h}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        x="3"
+        y="3.5"
+        width="18"
+        height="17"
+        rx="3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M3 9.5H21"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 9.5V20.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 export const ExploratoryDataAnalysisIcon = ({ size = 24 }) => (
   <svg
@@ -198,38 +188,42 @@ export const DataAnalysisIcon = ({ size = 24 }) => (
   </svg>
 );
 
-export const RiskDetectionHealthIcon = ({ size = 24 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    {/* 6-pointed star / asterisk with rounded caps */}
-    <path
-      d="M12 3V21"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M4.21 7.5L19.79 16.5"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M4.21 16.5L19.79 7.5"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const RiskDetectionHealthIcon = ({ width = 28, height = 29, size }) => {
+  const w = width ?? size ?? 28;
+  const h = height ?? size ?? 29;
+  return (
+    <svg
+      width={w}
+      height={h}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* 6-pointed star / asterisk with rounded caps */}
+      <path
+        d="M12 3V21"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4.21 7.5L19.79 16.5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4.21 16.5L19.79 7.5"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 export const AdvisoryRecommendationIcon = ({ size = 24 }) => (
   <svg
@@ -297,48 +291,52 @@ export const ReportIcon = ({ size = 24 }) => (
   </svg>
 );
 
-export const EmployeeDashboardIcon = ({ size = 24 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <rect
-      x="3.5"
-      y="3.5"
-      width="17"
-      height="17"
-      rx="3"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M8.5 3.5V20.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M12.5 8.5H16.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M12.5 12.5H15.5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+export const EmployeeDashboardIcon = ({ size = 27.05, width, height }) => {
+  const w = width ?? size;
+  const h = height ?? size;
+  return (
+    <svg
+      width={w}
+      height={h}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        x="3.5"
+        y="3.5"
+        width="17"
+        height="17"
+        rx="3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.5 3.5V20.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12.5 8.5H16.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12.5 12.5H15.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 
 export const PreferencesIcon = ({ size = 24 }) => (
   <svg
@@ -490,3 +488,4 @@ export const SettingsIcon = ({ size = 24 }) => (
     />
   </svg>
 );
+
