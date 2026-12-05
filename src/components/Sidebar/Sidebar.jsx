@@ -119,6 +119,13 @@ export const Sidebar = ({
     ? BOTTOM_NAV_ITEMS.filter((item) => item.label.toLowerCase().includes(normalizedSearch))
     : BOTTOM_NAV_ITEMS;
 
+  const getItemClassName = (id) => {
+    if (id === 'risk-detection-health') return 'sidebar-nav-item-risk';
+    if (id === 'dashboard') return 'sidebar-nav-item-dashboard';
+    if (id === 'employee-dashboard') return 'sidebar-nav-item-employee';
+    return '';
+  };
+
   const handleItemClick = (id) => {
     if (id !== 'theme') {
       setInternalActiveItem(id);
@@ -201,7 +208,7 @@ export const Sidebar = ({
               iconHeight={item.iconHeight}
               iconSize={item.iconSize}
               isActive={currentActive === item.id}
-              className={item.id === 'risk-detection-health' ? 'sidebar-nav-item-risk' : ''}
+              className={getItemClassName(item.id)}
               title={
                 item.id === 'theme'
                   ? theme === 'dark'
@@ -227,7 +234,7 @@ export const Sidebar = ({
               iconHeight={item.iconHeight}
               iconSize={item.iconSize}
               isActive={currentActive === item.id}
-              className={item.id === 'risk-detection-health' ? 'sidebar-nav-item-risk' : ''}
+              className={getItemClassName(item.id)}
               title={
                 item.id === 'theme'
                   ? theme === 'dark'

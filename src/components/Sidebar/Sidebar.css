@@ -18,7 +18,7 @@
   min-width: var(--stechgrow-sidebar-width);
   gap: 20px;
   padding: 0;
-  margin: 20px 0 20px 20px;
+  margin: 19.96px 0 20px 20px;
   box-sizing: border-box;
   font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   user-select: none;
@@ -180,8 +180,8 @@
   background-color: var(--stechgrow-bg);
   border-radius: var(--stechgrow-card-radius);
   box-shadow: var(--stechgrow-panel-shadow);
-  /* Exact Figma Paddings: Top 34px, Left 40px, Right 24px, Bottom 48px */
-  padding: 34px 24px 48px 40px;
+  /* Exact Figma Paddings: Top 33.73px (265.69 - 231.96), Left 40px, Right 24px, Bottom 48px */
+  padding: 33.73px 24px 48px 40px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -206,10 +206,9 @@
 }
 
 /* Distance between Upper Section (Employee Dashboard) and Lower Section (Preferences) */
-/* Employee Dashboard Y = 649.69, Preferences Y = 795.86. Delta = 146.17px */
-/* Employee Dashboard height = 24px -> margin-bottom: 122px */
+/* Employee Dashboard Y = 649.69, H = 27.05, Preferences Y = 795.86. Delta = 119.12px */
 .sidebar-nav-main {
-  margin-bottom: 122px;
+  margin-bottom: 119.12px;
 }
 
 /* Bottom Navigation Group: 4 items with 64px pitch (24px item height + 40px bottom margin) */
@@ -247,9 +246,32 @@ button.sidebar-nav-item,
   position: relative;
 }
 
+button.sidebar-nav-item.sidebar-nav-item-dashboard,
+.sidebar-nav-item.sidebar-nav-item-dashboard {
+  height: 27.05px;
+  min-height: 27.05px;
+}
+
+.sidebar-nav-main .sidebar-nav-item.sidebar-nav-item-dashboard {
+  margin-bottom: 36.95px;
+}
+
 button.sidebar-nav-item.sidebar-nav-item-risk,
 .sidebar-nav-item.sidebar-nav-item-risk {
   margin-left: -2px;
+  height: 29px;
+  min-height: 29px;
+}
+
+.sidebar-nav-main .sidebar-nav-item.sidebar-nav-item-risk {
+  margin-top: -2.69px;
+  margin-bottom: 37.69px;
+}
+
+button.sidebar-nav-item.sidebar-nav-item-employee,
+.sidebar-nav-item.sidebar-nav-item-employee {
+  height: 27.05px;
+  min-height: 27.05px;
 }
 
 .sidebar-nav-item-icon {
@@ -275,7 +297,6 @@ button.sidebar-nav-item.sidebar-nav-item-risk,
   display: flex;
   align-items: center;
   white-space: nowrap;
-  letter-spacing: -0.01em;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -343,11 +364,15 @@ button.sidebar-nav-item.sidebar-nav-item-risk,
   align-items: center;
 }
 
+.stechgrow-sidebar.collapsed button.sidebar-nav-item.sidebar-nav-item-dashboard,
 .stechgrow-sidebar.collapsed button.sidebar-nav-item.sidebar-nav-item-risk,
+.stechgrow-sidebar.collapsed button.sidebar-nav-item.sidebar-nav-item-employee,
 .stechgrow-sidebar.collapsed .sidebar-nav-item {
   width: 44px;
   height: 44px;
+  min-height: 44px;
   margin-left: 0;
+  margin-top: 0;
   justify-content: center;
   border-radius: 12px;
 }
