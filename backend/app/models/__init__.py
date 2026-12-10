@@ -8,3 +8,8 @@ from app.models.standard_field import StandardField
 from app.models.field_alias import FieldAlias
 from app.models.industry_field_applicability import IndustryFieldApplicability
 from app.models.field_validation_rule import FieldValidationRule
+from app.models.dataset_sheet import DatasetSheet
+from app.models.dataset_column import DatasetColumn
+from app.models.mapping_run import MappingRun
+from app.models.column_mapping import ColumnMapping
+from app.models.mapping_feedback import MappingFeedback

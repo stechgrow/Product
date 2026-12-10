@@ -80,3 +80,15 @@ class Dataset(Base):
     __table_args__ = (
         Index("ix_datasets_organization_created", "organization_id", "created_at"),
     )
+
+    sheets: Mapped[list["DatasetSheet"]] = relationship(
+        cascade="all, delete-orphan"
+    )
+
+    columns: Mapped[list["DatasetColumn"]] = relationship(
+        cascade="all, delete-orphan"
+    )
+
+    mapping_runs: Mapped[list["MappingRun"]] = relationship(
+        cascade="all, delete-orphan"
+    )
