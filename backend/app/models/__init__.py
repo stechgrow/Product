@@ -21,3 +21,8 @@ from app.models.kpi_field_dependency import KPIFieldDependency
 from app.models.kpi_formula_version import KPIFormulaVersion
 from app.models.kpi_calculation_run import KPICalculationRun
 from app.models.kpi_result import KPIResult
+from app.models.analysis_job import AnalysisJob
+from app.models.analysis_result import AnalysisResult
+from app.models.business_insight import BusinessInsight
+from app.models.recommendation import Recommendation
+from app.models.alert import Alert
