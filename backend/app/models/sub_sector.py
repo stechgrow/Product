@@ -1,3 +1,4 @@
+
 import uuid
 
 from sqlalchemy import String, Boolean, ForeignKey
@@ -22,14 +23,31 @@ class SubSector(Base):
         nullable=False
     )
 
-    code: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
-    name: Mapped[str] = mapped_column(String(255), nullable=False)
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    code: Mapped[str] = mapped_column(
+        String(100),
+        unique=True,
+        nullable=False
+    )
+
+    name: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        nullable=False
+    )
 
     industry_group: Mapped["IndustryGroup"] = relationship(
         back_populates="sub_sectors"
     )
 
     organizations: Mapped[list["Organization"]] = relationship(
+        back_populates="sub_sector"
+    )
+
+    datasets: Mapped[list["Dataset"]] = relationship(
         back_populates="sub_sector"
     )

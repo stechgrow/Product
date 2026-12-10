@@ -1,3 +1,4 @@
+
 import uuid
 
 from sqlalchemy import String, ForeignKey
@@ -16,7 +17,10 @@ class Organization(Base):
         default=uuid.uuid4
     )
 
-    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    name: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
 
     industry_group_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
@@ -30,9 +34,20 @@ class Organization(Base):
         nullable=False
     )
 
-    country_code: Mapped[str] = mapped_column(String(2), nullable=False)
-    default_currency: Mapped[str] = mapped_column(String(3), nullable=False)
-    timezone: Mapped[str] = mapped_column(String(100), nullable=False)
+    country_code: Mapped[str] = mapped_column(
+        String(2),
+        nullable=False
+    )
+
+    default_currency: Mapped[str] = mapped_column(
+        String(3),
+        nullable=False
+    )
+
+    timezone: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
 
     industry_group: Mapped["IndustryGroup"] = relationship(
         back_populates="organizations"
@@ -40,4 +55,14 @@ class Organization(Base):
 
     sub_sector: Mapped["SubSector"] = relationship(
         back_populates="organizations"
+    )
+
+    members: Mapped[list["OrganizationMember"]] = relationship(
+        back_populates="organization",
+        cascade="all, delete-orphan"
+    )
+
+    datasets: Mapped[list["Dataset"]] = relationship(
+        back_populates="organization",
+        cascade="all, delete-orphan"
     )
