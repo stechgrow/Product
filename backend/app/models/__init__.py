@@ -4,3 +4,7 @@ from app.models.industry_group import IndustryGroup
 from app.models.sub_sector import SubSector
 from app.models.organization import Organization
 from app.models.organization_member import OrganizationMember
+from app.models.standard_field import StandardField
+from app.models.field_alias import FieldAlias
+from app.models.industry_field_applicability import IndustryFieldApplicability
+from app.models.field_validation_rule import FieldValidationRule
