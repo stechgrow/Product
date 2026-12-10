@@ -6,12 +6,18 @@ import DashboardView from './components/DashboardView';
 import UploadModal from './components/UploadModal';
 import ShareModal from './components/ShareModal';
 import { createDefaultDataset } from './data/sampleDatasets';
-import { exportDatasetToFile, downloadDatasetReport } from './utils/datasetParser';
+import {
+  exportDatasetToFile,
+  downloadDatasetReport,
+  buildRowComparisonStats,
+} from './utils/datasetParser';
+import { analyzeDataset } from './utils/datasetAnalytics';
 import './App.css';
 
 export function App() {
   const [baseDataset, setBaseDataset] = useState(() => createDefaultDataset());
   const [activeDataset, setActiveDataset] = useState(() => createDefaultDataset());
+  const [previousDatasetMeta, setPreviousDatasetMeta] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isPreviewExpanded, setIsPreviewExpanded] = useState(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
@@ -37,10 +43,37 @@ export function App() {
   }, [activeDataset, searchQuery]);
 
   const handleDatasetLoaded = (newDataset) => {
-    setBaseDataset(newDataset);
-    setActiveDataset({
+    if (!newDataset) return;
+
+    const prevRowCount = !activeDataset.isDefault
+      ? activeDataset.rows.length
+      : previousDatasetMeta?.rowCount ?? null;
+
+    if (!activeDataset.isDefault) {
+      setPreviousDatasetMeta({
+        fileName: activeDataset.filename,
+        rowCount: activeDataset.rows.length,
+        columnCount: activeDataset.columns.length,
+      });
+    }
+
+    const updatedStats = newDataset.isDefault
+      ? newDataset.stats
+      : {
+          ...newDataset.stats,
+          rows: buildRowComparisonStats(newDataset.rows.length, prevRowCount),
+        };
+
+    const nextDataset = {
       ...newDataset,
+      stats: updatedStats,
       rows: newDataset.rows.map((r) => ({ ...r })),
+    };
+
+    setBaseDataset(nextDataset);
+    setActiveDataset({
+      ...nextDataset,
+      rows: nextDataset.rows.map((r) => ({ ...r })),
     });
     setSearchQuery('');
     setIsPreviewExpanded(false);
@@ -55,6 +88,19 @@ export function App() {
     setIsPreviewExpanded(false);
   };
 
+  const handleRunAnalysis = () => {
+    setActiveDataset((prev) => {
+      const freshAnalytics = analyzeDataset(prev);
+      return {
+        ...prev,
+        analytics: freshAnalytics,
+        columnProfiles: freshAnalytics.columnProfiles,
+      };
+    });
+    setActiveView('dashboard');
+    setActiveSidebarItem('dashboard');
+  };
+
   const handleDownload = () => {
     exportDatasetToFile(activeDataset);
   };
@@ -63,8 +109,10 @@ export function App() {
     downloadDatasetReport(activeDataset);
   };
 
-  const handleViewAllData = () => {
-    setIsPreviewExpanded((prev) => !prev);
+  const handleViewAllData = (nextExpanded) => {
+    setIsPreviewExpanded((prev) =>
+      typeof nextExpanded === 'boolean' ? nextExpanded : !prev
+    );
   };
 
   const handleViewInDashboard = () => {
@@ -129,6 +177,7 @@ export function App() {
             onDownload={handleDownload}
             onViewAllData={handleViewAllData}
             onViewInDashboard={handleViewInDashboard}
+            onRunAnalysis={handleRunAnalysis}
             onDownloadReport={handleDownloadReport}
           />
         )}

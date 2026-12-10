@@ -1,12 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { SAMPLE_DATASET_OPTIONS } from '../../data/sampleDatasets';
-import { parseDatasetFile } from '../../utils/datasetParser';
+import { inspectDatasetFile } from '../../utils/datasetParser';
 import './UploadModal.css';
 
 export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
   const [isDragging, setIsDragging] = useState(false);
   const [isParsing, setIsParsing] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [pendingWorkbook, setPendingWorkbook] = useState(null);
   const fileInputRef = useRef(null);
   const dragDepthRef = useRef(0);
 
@@ -15,6 +16,7 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
       setIsDragging(false);
       setIsParsing(false);
       setErrorMsg('');
+      setPendingWorkbook(null);
       dragDepthRef.current = 0;
       return;
     }
@@ -33,15 +35,35 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
   const processFile = async (file) => {
     if (!file) return;
     setErrorMsg('');
+    setPendingWorkbook(null);
     setIsParsing(true);
     try {
-      const dataset = await parseDatasetFile(file);
-      onDatasetLoaded(dataset);
-      onClose();
+      // Allow parsing indicator to render before synchronous workbook decoding
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const inspected = await inspectDatasetFile(file);
+      if (inspected.needsSheetSelection) {
+        setPendingWorkbook(inspected);
+      } else {
+        const dataset = inspected.buildDataset();
+        onDatasetLoaded(dataset);
+        onClose();
+      }
     } catch (err) {
       setErrorMsg(err?.message || 'Unable to parse the selected file.');
     } finally {
       setIsParsing(false);
+    }
+  };
+
+  const handleWorksheetSelect = (sheetName) => {
+    if (!pendingWorkbook) return;
+    setErrorMsg('');
+    try {
+      const dataset = pendingWorkbook.buildDataset({ sheetName });
+      onDatasetLoaded(dataset);
+      onClose();
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to read the selected worksheet.');
     }
   };
 
@@ -95,6 +117,7 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
 
   const handleSampleClick = (option) => {
     setErrorMsg('');
+    setPendingWorkbook(null);
     const dataset = option.createDataset();
     onDatasetLoaded(dataset);
     onClose();
@@ -117,7 +140,7 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
               Upload Dataset
             </h2>
             <p className="upload-modal-subtitle">
-              Import CSV, Excel (.xlsx, .xls), or JSON files to analyze in Stechgrow
+              Import CSV or Excel (.xlsx, .xls) files to analyze in Stechgrow
             </p>
           </div>
           <button
@@ -190,7 +213,7 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
                 : 'Drag and drop your dataset file here'}
           </p>
           <p className="upload-dropzone-secondary">
-            Supported formats: .csv, .xlsx, .xls, .json
+            Supported formats: .csv, .xlsx, .xls
           </p>
           <button
             type="button"
@@ -198,7 +221,7 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
             onClick={handleBrowseClick}
             disabled={isParsing}
           >
-            Browse Files
+            {isParsing ? 'Processing...' : 'Browse Files'}
           </button>
         </div>
 
@@ -208,26 +231,70 @@ export function UploadModal({ isOpen, onClose, onDatasetLoaded }) {
           </div>
         )}
 
-        <div className="upload-samples-section">
-          <div className="upload-samples-heading">Or load a sample dataset</div>
-          <div className="upload-samples-grid">
-            {SAMPLE_DATASET_OPTIONS.map((option) => (
+        {pendingWorkbook ? (
+          <div className="upload-samples-section">
+            <div className="upload-sheets-header">
+              <div className="upload-samples-heading" style={{ marginBottom: 0 }}>
+                Select a worksheet from &ldquo;{pendingWorkbook.fileName}&rdquo;
+              </div>
               <button
-                key={option.id}
                 type="button"
-                className="upload-sample-card"
-                onClick={() => handleSampleClick(option)}
-                disabled={isParsing}
+                className="upload-sheet-cancel"
+                onClick={() => setPendingWorkbook(null)}
               >
-                <div className="upload-sample-top">
-                  <span className="upload-sample-title">{option.title}</span>
-                  <span className="upload-sample-badge">{option.badge}</span>
-                </div>
-                <span className="upload-sample-desc">{option.description}</span>
+                Cancel
               </button>
-            ))}
+            </div>
+            <div className="upload-samples-grid upload-sheets-list">
+              {pendingWorkbook.sheets.map((sheet) => (
+                <button
+                  key={sheet.name}
+                  type="button"
+                  className="upload-sample-card"
+                  disabled={sheet.isEmpty}
+                  onClick={() => handleWorksheetSelect(sheet.name)}
+                >
+                  <div className="upload-sample-top">
+                    <span className="upload-sample-title">{sheet.name}</span>
+                    <span className="upload-sample-badge">
+                      {sheet.isEmpty
+                        ? 'Empty'
+                        : `${sheet.rowCount.toLocaleString()} rows • ${sheet.colCount} cols`}
+                    </span>
+                  </div>
+                  <span className="upload-sample-desc">
+                    {sheet.isEmpty
+                      ? 'Worksheet has no data'
+                      : sheet.isDefault
+                        ? 'First non-empty worksheet (Recommended)'
+                        : 'Click to import this worksheet'}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="upload-samples-section">
+            <div className="upload-samples-heading">Or load a sample dataset</div>
+            <div className="upload-samples-grid">
+              {SAMPLE_DATASET_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className="upload-sample-card"
+                  onClick={() => handleSampleClick(option)}
+                  disabled={isParsing}
+                >
+                  <div className="upload-sample-top">
+                    <span className="upload-sample-title">{option.title}</span>
+                    <span className="upload-sample-badge">{option.badge}</span>
+                  </div>
+                  <span className="upload-sample-desc">{option.description}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

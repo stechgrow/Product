@@ -278,9 +278,16 @@
   color: var(--stechgrow-text-white);
 }
 
+.dashboard-numeric-date-range {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--stechgrow-text-white);
+}
+
 .dashboard-numeric-stats {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 13px;
   color: var(--stechgrow-text-secondary);
@@ -290,7 +297,8 @@
 .dashboard-table-wrap {
   border: 1px solid var(--stechgrow-border-subtle);
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .dashboard-profile-table {

@@ -257,8 +257,20 @@
 .data-preview-table th.col-dynamic,
 .data-preview-table td.col-dynamic {
   min-width: 120px;
+  max-width: 260px;
   padding: 0 16px;
   text-align: left;
+}
+
+.data-preview-table.dynamic-cols thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--stechgrow-table-header-bg);
+}
+
+.data-preview-table td.cell-missing {
+  color: var(--stechgrow-text-tertiary);
 }
 
 .data-preview-table td.data-preview-empty {
@@ -273,4 +285,100 @@
 
 .data-preview-chevron.rotated {
   transform: rotate(180deg);
+}
+
+.data-preview-dropdown-menu {
+  position: absolute;
+  left: 840px;
+  top: 73px;
+  width: 142.76px;
+  background-color: var(--stechgrow-action-btn-bg);
+  border: 1px solid var(--stechgrow-border-subtle);
+  border-radius: 10px;
+  padding: 4px;
+  box-sizing: border-box;
+  box-shadow: var(--stechgrow-toolbar-shadow);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.data-preview-dropdown-item {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--stechgrow-text-white);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.data-preview-dropdown-item:hover {
+  background-color: var(--stechgrow-action-btn-hover);
+}
+
+.data-preview-dropdown-item.active {
+  background-color: var(--stechgrow-item-active-bg);
+  color: var(--stechgrow-accent-purple);
+}
+
+.data-preview-dropdown-check {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.data-preview-table-container.paginated {
+  height: 440px;
+}
+
+.data-preview-pagination {
+  position: absolute;
+  left: 20.59px;
+  right: 18.89px;
+  bottom: 16px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--stechgrow-text-secondary);
+}
+
+.data-preview-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-preview-page-btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--stechgrow-border-subtle);
+  background-color: var(--stechgrow-action-btn-bg);
+  color: var(--stechgrow-text-white);
+  font-family: 'Urbanist', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.data-preview-page-btn:hover:not(:disabled) {
+  background-color: var(--stechgrow-action-btn-hover);
+}
+
+.data-preview-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

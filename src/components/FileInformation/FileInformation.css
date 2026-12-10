@@ -98,6 +98,10 @@
   box-sizing: border-box;
 }
 
+.file-info-card.has-extra-rows .file-info-row {
+  height: 34px;
+}
+
 .file-info-label {
   width: 130px;
   min-width: 130px;

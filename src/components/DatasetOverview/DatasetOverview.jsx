@@ -58,7 +58,9 @@ export function DatasetOverview({
       </h1>
 
       {/* 3. Dataset Subtitle */}
-      <p className="dataset-subtitle">{activeDataset.subtitle}</p>
+      <p className="dataset-subtitle" title={activeDataset.subtitle}>
+        {activeDataset.subtitle}
+      </p>
 
       {/* 4. Analyzed Badge */}
       <div className="dataset-analyzed-badge">

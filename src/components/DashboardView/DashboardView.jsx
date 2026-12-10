@@ -17,6 +17,7 @@ export function DashboardView({
   );
 
   const isFiltered = searchQuery.trim().length > 0;
+  const duplicateColumns = dataset.statistics?.duplicateColumns || [];
 
   return (
     <section className="dashboard-view-panel" aria-label="Dataset Dashboard">
@@ -37,7 +38,7 @@ export function DashboardView({
             </div>
             <p className="dashboard-subtitle">
               {isFiltered
-                ? `Filtered view: ${rowsToAnalyze.length} of ${dataset.rows.length} rows matching "${searchQuery.trim()}"`
+                ? `Filtered view: ${rowsToAnalyze.length.toLocaleString()} of ${dataset.rows.length.toLocaleString()} rows matching "${searchQuery.trim()}"`
                 : dataset.subtitle}
             </p>
           </div>
@@ -144,7 +145,7 @@ export function DashboardView({
         </div>
       </div>
 
-      {/* Main Content Grid: Distributions, Numeric Totals, Column Completeness & File Details */}
+      {/* Main Content Grid: Numeric Totals, Date Summaries, Column Completeness & Categorical Distributions */}
       <div className="dashboard-content-grid">
         <div className="dashboard-main-col">
           {/* Numeric Summaries Card */}
@@ -152,7 +153,7 @@ export function DashboardView({
             <div className="dashboard-card-header">
               <h2 className="dashboard-card-title">Numeric Field Summary</h2>
               <span className="dashboard-card-meta">
-                Computed from {analytics.totalRows} loaded rows
+                Computed from {analytics.totalRows.toLocaleString()} loaded rows
               </span>
             </div>
 
@@ -164,9 +165,15 @@ export function DashboardView({
               <div className="dashboard-numeric-grid">
                 {analytics.numericColumns.map((col) => (
                   <div className="dashboard-numeric-tile" key={col.name}>
-                    <div className="dashboard-numeric-name">{col.name}</div>
+                    <div className="dashboard-numeric-name" title={col.name}>
+                      {col.name}
+                    </div>
                     <div className="dashboard-numeric-total">
                       {col.numericSummary.formattedSum}
+                    </div>
+                    <div className="dashboard-numeric-stats">
+                      <span>Count: {col.numericSummary.count.toLocaleString()}</span>
+                      <span>Median: {col.numericSummary.formattedMedian}</span>
                     </div>
                     <div className="dashboard-numeric-stats">
                       <span>Avg: {col.numericSummary.formattedAvg}</span>
@@ -180,12 +187,66 @@ export function DashboardView({
             )}
           </div>
 
+          {/* Date Field Summary Card (shown when valid date columns exist) */}
+          {analytics.dateColumns.length > 0 && (
+            <div className="dashboard-card">
+              <div className="dashboard-card-header">
+                <h2 className="dashboard-card-title">Date Field Summary</h2>
+                <span className="dashboard-card-meta">
+                  {analytics.dateColumns.length} date {analytics.dateColumns.length === 1 ? 'column' : 'columns'} detected
+                </span>
+              </div>
+              <div className="dashboard-numeric-grid">
+                {analytics.dateColumns.map((col) => (
+                  <div className="dashboard-numeric-tile" key={col.name}>
+                    <div className="dashboard-numeric-name" title={col.name}>
+                      {col.name}
+                    </div>
+                    <div className="dashboard-numeric-date-range">
+                      {col.dateSummary.earliest} → {col.dateSummary.latest}
+                    </div>
+                    <div className="dashboard-numeric-stats">
+                      <span>Valid Dates: {col.dateSummary.count.toLocaleString()}</span>
+                      <span>
+                        Periods: {col.dateSummary.groupedByMonth.length} {col.dateSummary.groupedByMonth.length === 1 ? 'month' : 'months'}
+                      </span>
+                    </div>
+                    {col.dateSummary.invalidCount > 0 && (
+                      <div className="dashboard-numeric-stats">
+                        <span>Invalid entries: {col.dateSummary.invalidCount}</span>
+                      </div>
+                    )}
+                    <div className="dashboard-bars-list" style={{ marginTop: 6 }}>
+                      {col.dateSummary.groupedByMonth.slice(0, 6).map((period) => (
+                        <div className="dashboard-bar-item" key={period.period}>
+                          <div className="dashboard-bar-row">
+                            <span className="dashboard-bar-label">{period.label}</span>
+                            <span className="dashboard-bar-count">
+                              {period.count.toLocaleString()} ({period.percent.toFixed(0)}%)
+                            </span>
+                          </div>
+                          <div className="dashboard-progress-track">
+                            <div
+                              className="dashboard-progress-fill"
+                              style={{ width: `${Math.min(100, period.percent)}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Column Health & Completeness Table */}
           <div className="dashboard-card">
             <div className="dashboard-card-header">
               <h2 className="dashboard-card-title">Column Profile &amp; Completeness</h2>
               <span className="dashboard-card-meta">
-                {analytics.totalColumns} fields analyzed
+                {analytics.totalColumns} fields • {analytics.missingCells.toLocaleString()} missing •{' '}
+                {analytics.duplicateRowCount.toLocaleString()} duplicate rows
               </span>
             </div>
 
@@ -195,16 +256,18 @@ export function DashboardView({
                   <tr>
                     <th>Column</th>
                     <th>Type</th>
-                    <th>Unique Values</th>
+                    <th>Unique</th>
+                    <th>Missing</th>
                     <th>Completeness</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {analytics.columnProfiles.map((col) => (
-                    <tr key={col.name}>
+                  {analytics.columnProfiles.map((col, idx) => (
+                    <tr key={`${col.name}-${idx}`}>
                       <td className="dashboard-col-name">{col.name}</td>
                       <td>{col.type}</td>
-                      <td>{col.uniqueCount}</td>
+                      <td>{col.uniqueCount.toLocaleString()}</td>
+                      <td>{col.missingCount.toLocaleString()}</td>
                       <td>
                         <div className="dashboard-completeness-cell">
                           <div className="dashboard-progress-track">
@@ -232,7 +295,9 @@ export function DashboardView({
             <div className="dashboard-card" key={col.name}>
               <div className="dashboard-card-header">
                 <h2 className="dashboard-card-title">{col.name} Distribution</h2>
-                <span className="dashboard-card-meta">{col.uniqueCount} unique</span>
+                <span className="dashboard-card-meta">
+                  {col.uniqueCount.toLocaleString()} unique
+                </span>
               </div>
               <div className="dashboard-bars-list">
                 {col.topValues.map((item) => (
@@ -242,7 +307,7 @@ export function DashboardView({
                         {item.value}
                       </span>
                       <span className="dashboard-bar-count">
-                        {item.count} ({item.percent.toFixed(0)}%)
+                        {item.count.toLocaleString()} ({item.percent.toFixed(0)}%)
                       </span>
                     </div>
                     <div className="dashboard-progress-track">
@@ -257,7 +322,7 @@ export function DashboardView({
             </div>
           ))}
 
-          {/* File Metadata Card */}
+          {/* File Metadata & Quality Health Card */}
           <div className="dashboard-card">
             <div className="dashboard-card-header">
               <h2 className="dashboard-card-title">Dataset Information</h2>
@@ -275,6 +340,26 @@ export function DashboardView({
                   )}
                 </div>
               ))}
+              <div className="dashboard-metadata-row">
+                <span className="dashboard-metadata-label">Missing Cells</span>
+                <span className="dashboard-metadata-value">
+                  {analytics.missingCells.toLocaleString()} / {analytics.totalCells.toLocaleString()}
+                </span>
+              </div>
+              <div className="dashboard-metadata-row">
+                <span className="dashboard-metadata-label">Duplicate Rows</span>
+                <span className="dashboard-metadata-value">
+                  {analytics.duplicateRowCount.toLocaleString()}
+                </span>
+              </div>
+              {duplicateColumns.length > 0 && (
+                <div className="dashboard-metadata-row">
+                  <span className="dashboard-metadata-label">Duplicate Headers</span>
+                  <span className="dashboard-metadata-value" title={duplicateColumns.join(', ')}>
+                    {duplicateColumns.join(', ')}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>

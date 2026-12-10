@@ -28,9 +28,14 @@ export const DEFAULT_FILE_DETAILS = {
 
 export function FileInformation({ data = DEFAULT_FILE_DETAILS }) {
   const { filename, subtitle, metadata } = data;
+  const hasExtraRows = Array.isArray(metadata) && metadata.length > 6;
 
   return (
-    <div className="file-info-card" role="region" aria-label="File Information">
+    <div
+      className={`file-info-card ${hasExtraRows ? 'has-extra-rows' : ''}`}
+      role="region"
+      aria-label="File Information"
+    >
       {/* 1. Header */}
       <div className="file-info-header">
         <h2 className="file-info-title">File Information</h2>
