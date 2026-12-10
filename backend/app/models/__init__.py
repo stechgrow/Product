@@ -26,3 +26,11 @@ from app.models.analysis_result import AnalysisResult
 from app.models.business_insight import BusinessInsight
 from app.models.recommendation import Recommendation
 from app.models.alert import Alert
+from app.models.dashboard_template import DashboardTemplate
+from app.models.dashboard import Dashboard
+from app.models.dashboard_widget import DashboardWidget
+from app.models.normalized_record import NormalizedRecord
+from app.models.plan import Plan
+from app.models.subscription import Subscription
+from app.models.integration import Integration
+from app.models.audit_log import AuditLog

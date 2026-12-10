@@ -66,3 +66,13 @@ class Organization(Base):
         back_populates="organization",
         cascade="all, delete-orphan"
     )
+    subscriptions = relationship(
+        "Subscription", back_populates="organization"
+    )
+    integrations = relationship(
+        "Integration", back_populates="organization"
+    )
+    audit_logs = relationship(
+        "AuditLog", back_populates="organization"
+    )
+    

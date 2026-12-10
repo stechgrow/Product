@@ -96,3 +96,6 @@ class Dataset(Base):
     data_quality_runs: Mapped[list["DataQualityRun"]] = relationship(
         cascade="all, delete-orphan"
     )
+    normalized_records = relationship(
+        "NormalizedRecord", cascade="all, delete-orphan"
+    )
