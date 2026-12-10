@@ -29,4 +29,6 @@ class NormalizedRecord(Base):
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
 
     organization = relationship("Organization")
-    dataset = relationship("Dataset")
+    dataset: Mapped["Dataset"] = relationship(
+        back_populates="normalized_records"
+    )

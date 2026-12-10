@@ -82,20 +82,27 @@ class Dataset(Base):
     )
 
     sheets: Mapped[list["DatasetSheet"]] = relationship(
+        back_populates="dataset",
         cascade="all, delete-orphan"
     )
 
     columns: Mapped[list["DatasetColumn"]] = relationship(
+        back_populates="dataset",
         cascade="all, delete-orphan"
     )
 
     mapping_runs: Mapped[list["MappingRun"]] = relationship(
+        back_populates="dataset",
         cascade="all, delete-orphan"
     )
-    
+
     data_quality_runs: Mapped[list["DataQualityRun"]] = relationship(
+        back_populates="dataset",
         cascade="all, delete-orphan"
     )
+
     normalized_records = relationship(
-        "NormalizedRecord", cascade="all, delete-orphan"
+        "NormalizedRecord",
+        back_populates="dataset",
+        cascade="all, delete-orphan"
     )

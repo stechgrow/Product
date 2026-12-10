@@ -41,7 +41,9 @@ class DataQualityRun(Base):
         nullable=False
     )
 
-    dataset: Mapped["Dataset"] = relationship()
+    dataset: Mapped["Dataset"] = relationship(
+        back_populates="data_quality_runs"
+    )
 
     issues: Mapped[list["DataQualityIssue"]] = relationship(
         back_populates="quality_run",

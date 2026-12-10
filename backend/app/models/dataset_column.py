@@ -51,7 +51,9 @@ class DatasetColumn(Base):
         nullable=True
     )
 
-    dataset: Mapped["Dataset"] = relationship()
+    dataset: Mapped["Dataset"] = relationship(
+        back_populates="columns"
+    )
 
     sheet: Mapped["DatasetSheet"] = relationship(
         back_populates="columns"

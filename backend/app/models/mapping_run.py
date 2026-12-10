@@ -38,7 +38,9 @@ class MappingRun(Base):
         nullable=False
     )
 
-    dataset: Mapped["Dataset"] = relationship()
+    dataset: Mapped["Dataset"] = relationship(
+        back_populates="mapping_runs"
+    )
 
     column_mappings: Mapped[list["ColumnMapping"]] = relationship(
         back_populates="mapping_run",
