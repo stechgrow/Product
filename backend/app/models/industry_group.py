@@ -4,7 +4,7 @@ from sqlalchemy import String, Text, Boolean
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database import Base
+from app.db.session import Base
 
 
 class IndustryGroup(Base):
