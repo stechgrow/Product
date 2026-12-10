@@ -1,8 +1,8 @@
 
 import uuid
 
-from sqlalchemy import String, Text, ForeignKey, JSON
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import String, Text, ForeignKey
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
@@ -35,7 +35,7 @@ class Recommendation(Base):
     )
 
     expected_impact: Mapped[dict | None] = mapped_column(
-        JSON,
+        JSONB,
         nullable=True
     )
 
