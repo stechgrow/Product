@@ -13,3 +13,5 @@ from app.models.dataset_column import DatasetColumn
 from app.models.mapping_run import MappingRun
 from app.models.column_mapping import ColumnMapping
 from app.models.mapping_feedback import MappingFeedback
+from app.models.data_quality_run import DataQualityRun
+from app.models.data_quality_issue import DataQualityIssue
