@@ -15,3 +15,9 @@ from app.models.column_mapping import ColumnMapping
 from app.models.mapping_feedback import MappingFeedback
 from app.models.data_quality_run import DataQualityRun
 from app.models.data_quality_issue import DataQualityIssue
+from app.models.kpi import KPI
+from app.models.kpi_sub_sector_applicability import KPISubSectorApplicability
+from app.models.kpi_field_dependency import KPIFieldDependency
+from app.models.kpi_formula_version import KPIFormulaVersion
+from app.models.kpi_calculation_run import KPICalculationRun
+from app.models.kpi_result import KPIResult

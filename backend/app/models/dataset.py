@@ -92,3 +92,7 @@ class Dataset(Base):
     mapping_runs: Mapped[list["MappingRun"]] = relationship(
         cascade="all, delete-orphan"
     )
+    
+    data_quality_runs: Mapped[list["DataQualityRun"]] = relationship(
+        cascade="all, delete-orphan"
+    )
