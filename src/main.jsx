@@ -1,4 +1,5 @@
-import { createRoot } from 'react-dom/client';
-import RiskDetectionDashboard from './RiskDetectionDashboard.jsx';
-
-createRoot(document.getElementById('root')).render(<RiskDetectionDashboard />);
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './App.css'
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
