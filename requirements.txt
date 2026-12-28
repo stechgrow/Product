@@ -1,10 +1,15 @@
-fastapi>=0.110
-uvicorn>=0.29
-pandas>=2.0
-numpy>=1.24
-openpyxl>=3.1
-scipy>=1.11
-pydantic>=2.0
-python-multipart>=0.0.9
-pytest>=8.0
-httpx>=0.27
+# Core engine, service layer, CLI and tests
+pandas>=2.1            # tested on 2.1.0
+numpy>=1.26            # tested on 1.26.2
+PyYAML>=6.0            # tested on 6.0.1
+openpyxl>=3.1          # tested on 3.1.2; only for WorkbookLibraryRepository (reads the field library workbook)
+
+# API layer (tested with FastAPI TestClient and run on a local dev server)
+fastapi>=0.110         # tested on 0.115.0
+pydantic>=2.6          # tested on 2.7.4
+uvicorn>=0.28          # tested on 0.28.1
+
+# Optional / tests
+pytest>=8              # tested on 8.0.0; tests are plain unittest and also run under pytest
+httpx>=0.28            # tested on 0.28.1; required by FastAPI TestClient in tests/test_api.py
+# redis, rq            # a Redis-backed JobRunner is NOT implemented; see validation_eda/jobs/tasks.py

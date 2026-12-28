@@ -1,0 +1,15 @@
+Customer ID,Customer Name,Customer Type,City,Branch,Disbursement Date,Loan Amount (INR),Loan Status
+C001,Asha Rao,Retail,Pune,B01,05-06-2026,250000,Active
+C002,Vikram Shah,Retail,Mumbai,B02,12-06-2026,480000,Active
+C003,Meera Iyer,SME,Chennai,B03,21-07-2026,900000,Active
+C004,Rohan Das,Retail,Kolkata,B04,02-07-2026,310000,Active
+C005,Priya Nair,Retail,Kochi,B05,15-08-2026,275000,Active
+C006,Sunil Rao,SME,Hyderabad,B06,09-08-2026,1200000,Active
+C007,Anita Joshi,Retail,Nagpur,B07,30-09-2026,150000,Closed
+C003,Meera Iyer,SME,Chennai,B03,21-07-2026,900000,Active
+C004,Rohan Dass,Retail,Kolkata,B04,02-07-2026,310000,Active
+C008,Priya Nair,Retail,Delhi,B08,18-09-2026,400000,Active
+C006,Sunil Rao,SME,Hyderabad,B06,09-08-2026,1350000,Active
+C009,Kiran Mehta,Retail,Surat,B09,25-10-2026,220000,Active
+C010,Farah Khan,SME,Lucknow,B10,14-10-2026,640000,Closed
+C011,Dev Patel,Retail,Ahmedabad,B11,03-11-2026,330000,Active

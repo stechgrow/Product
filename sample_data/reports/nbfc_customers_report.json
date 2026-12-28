@@ -1,0 +1,631 @@
+{
+  "sub_sector": "nbfcs",
+  "row_count": 14,
+  "quality": {
+    "overall_score": 96.4,
+    "band": "good",
+    "components": {
+      "completeness": {
+        "score": 100.0,
+        "weight": 0.4,
+        "effective_weight": 0.4,
+        "numerator": 56,
+        "denominator": 56,
+        "meaning": "required cells that have a value / required cells"
+      },
+      "validity": {
+        "score": 100.0,
+        "weight": 0.35,
+        "effective_weight": 0.35,
+        "numerator": 28,
+        "denominator": 28,
+        "meaning": "valid cells / cells checked against a rule"
+      },
+      "uniqueness": {
+        "score": 85.7,
+        "weight": 0.25,
+        "effective_weight": 0.25,
+        "numerator": 12,
+        "denominator": 14,
+        "meaning": "rows that are not surplus duplicates / total rows",
+        "applied": true
+      }
+    },
+    "explanation": "Score = 40% x completeness (100.0) + 35% x validity (100.0) + 25% x uniqueness (85.7) = 96.4. Outliers, zero values and period gaps are shown as flags and do not change the score.",
+    "weights_source": "config"
+  },
+  "issue_counts": {
+    "total": 5,
+    "by_severity": {
+      "warning": 4,
+      "info": 1
+    },
+    "by_code": {
+      "DUPLICATE_KEY_CONFLICT": 3,
+      "DUPLICATE_ROW": 1,
+      "OUTLIER": 1
+    }
+  },
+  "issues": [
+    {
+      "issue_code": "DUPLICATE_KEY_CONFLICT",
+      "severity": "warning",
+      "field": "customer_id",
+      "source_row_number": 7,
+      "message": "Row 7 shares the same Customer Id, Customer Name with row(s) 12 but other values differ; review needed.",
+      "affected_kpis": [],
+      "details": {
+        "conflicts_with_rows": [
+          12
+        ]
+      }
+    },
+    {
+      "issue_code": "DUPLICATE_KEY_CONFLICT",
+      "severity": "warning",
+      "field": "customer_id",
+      "source_row_number": 10,
+      "message": "Row 10 has the same Customer Id as row 5 but a different Customer Name.",
+      "affected_kpis": [],
+      "details": {
+        "same_identifier_as_row": 5
+      }
+    },
+    {
+      "issue_code": "DUPLICATE_KEY_CONFLICT",
+      "severity": "warning",
+      "field": "customer_id",
+      "source_row_number": 12,
+      "message": "Row 12 shares the same Customer Id, Customer Name with row(s) 7 but other values differ; review needed.",
+      "affected_kpis": [],
+      "details": {
+        "conflicts_with_rows": [
+          7
+        ]
+      }
+    },
+    {
+      "issue_code": "DUPLICATE_ROW",
+      "severity": "warning",
+      "field": "customer_id",
+      "source_row_number": 9,
+      "message": "Row 9 repeats row 4 (same Customer Id, Customer Name, identical record).",
+      "affected_kpis": [],
+      "details": {
+        "duplicate_of_row": 4
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "loan_principal_amount",
+      "source_row_number": 4,
+      "message": "'Loan Amount' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 900000.0,
+        "lower_bound": -3750.0,
+        "upper_bound": 706250.0,
+        "direction": "high"
+      }
+    }
+  ],
+  "duplicates": {
+    "configured": true,
+    "applied": true,
+    "skipped_reason": null,
+    "key": [
+      "customer_id",
+      "customer_name"
+    ],
+    "duplicate_row_extras": 1,
+    "key_conflict_groups": 1,
+    "key_conflict_rows": 2,
+    "identifier_conflict_rows": 1,
+    "rows_without_complete_key": 0,
+    "surplus_rows": 2
+  },
+  "outliers": {
+    "enabled": true,
+    "method": "iqr",
+    "k": 1.5,
+    "min_values": 8,
+    "scope": "whole_dataset",
+    "peer_groups": "not_implemented_in_release_1",
+    "fields": {
+      "loan_principal_amount": {
+        "n": 11,
+        "flagged_rows": [
+          4
+        ],
+        "skipped_reason": null,
+        "q1": 262500.0,
+        "q3": 440000.0,
+        "lower_bound": -3750.0,
+        "upper_bound": 706250.0
+      }
+    },
+    "flagged": 1
+  },
+  "periods": {
+    "inconsistent_cells": 0,
+    "time_dimension": true,
+    "periods": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "distinct_periods": 6,
+    "min_periods": 3,
+    "gap_entities": 0
+  },
+  "kpi_readiness": [
+    {
+      "kpi": "EMI Collection Rate",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "emi_due_amount",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "emi_collected_amount",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Overdue Amount",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "overdue_amount",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "NPA Ratio",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "npa_status",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "loan_id",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "principal_outstanding",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Expense Trend",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "expense_amount",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "date",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Net Cash Flow",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "cash_inflow",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "cash_outflow",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "date",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Receivables",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "outstanding_amount",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Employee Headcount",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "employee_id",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    }
+  ],
+  "recommendations": [],
+  "analysis_summary": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "dataset": {
+        "row_count": 14,
+        "date_range": {
+          "start": "2026-06-05",
+          "end": "2026-11-03"
+        },
+        "periods_available": 6
+      },
+      "summary_cards": [
+        {
+          "status": "available",
+          "field": "loan_principal_amount",
+          "label": "Loan Amount",
+          "unit": "INR",
+          "stats": {
+            "count": 11,
+            "missing": 0,
+            "sum": 4265000.0,
+            "mean": 387727.2727,
+            "median": 310000.0,
+            "min": 150000.0,
+            "max": 900000.0,
+            "std": 215978.7447
+          }
+        }
+      ],
+      "charts": {
+        "trend": {
+          "status": "available",
+          "field": "loan_principal_amount",
+          "label": "Loan Amount",
+          "unit": "INR",
+          "aggregation": "sum",
+          "min_periods_required": 3,
+          "points": [
+            {
+              "period": "2026-06",
+              "value": 730000.0,
+              "records": 2,
+              "entities_expected": 2,
+              "entities_reporting": 2,
+              "complete": true
+            },
+            {
+              "period": "2026-07",
+              "value": 1520000.0,
+              "records": 3,
+              "entities_expected": 4,
+              "entities_reporting": 2,
+              "complete": false
+            },
+            {
+              "period": "2026-08",
+              "value": 275000.0,
+              "records": 1,
+              "entities_expected": 5,
+              "entities_reporting": 1,
+              "complete": false
+            },
+            {
+              "period": "2026-09",
+              "value": 550000.0,
+              "records": 2,
+              "entities_expected": 7,
+              "entities_reporting": 2,
+              "complete": false
+            },
+            {
+              "period": "2026-10",
+              "value": 860000.0,
+              "records": 2,
+              "entities_expected": 9,
+              "entities_reporting": 2,
+              "complete": false
+            },
+            {
+              "period": "2026-11",
+              "value": 330000.0,
+              "records": 1,
+              "entities_expected": 10,
+              "entities_reporting": 1,
+              "complete": false
+            }
+          ],
+          "partial_periods": 5,
+          "note": "Some periods are missing data for one or more entities, so those totals are understated. Missing values are not treated as zero."
+        },
+        "breakdown": {
+          "status": "available",
+          "field": "loan_principal_amount",
+          "dimension": "customer_type",
+          "label": "Loan Amount by Customer Type",
+          "unit": "INR",
+          "aggregation": "sum",
+          "top_n": 5,
+          "items": [
+            {
+              "label": "Retail",
+              "value": 2725000.0
+            },
+            {
+              "label": "SME",
+              "value": 1540000.0
+            }
+          ]
+        },
+        "distribution": {
+          "status": "available",
+          "field": "loan_principal_amount",
+          "label": "Distribution of Loan Amount",
+          "unit": "INR",
+          "bins": [
+            {
+              "from": 150000.0,
+              "to": 225000.0,
+              "count": 2
+            },
+            {
+              "from": 225000.0,
+              "to": 300000.0,
+              "count": 2
+            },
+            {
+              "from": 300000.0,
+              "to": 375000.0,
+              "count": 3
+            },
+            {
+              "from": 375000.0,
+              "to": 450000.0,
+              "count": 1
+            },
+            {
+              "from": 450000.0,
+              "to": 525000.0,
+              "count": 1
+            },
+            {
+              "from": 525000.0,
+              "to": 600000.0,
+              "count": 0
+            },
+            {
+              "from": 600000.0,
+              "to": 675000.0,
+              "count": 1
+            },
+            {
+              "from": 675000.0,
+              "to": 750000.0,
+              "count": 0
+            },
+            {
+              "from": 750000.0,
+              "to": 825000.0,
+              "count": 0
+            },
+            {
+              "from": 825000.0,
+              "to": 900000.0,
+              "count": 1
+            }
+          ]
+        }
+      },
+      "table": {
+        "status": "available",
+        "columns": [
+          {
+            "key": "customer_type",
+            "label": "Customer Type",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "city",
+            "label": "City",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "branch_id",
+            "label": "Branch Id",
+            "type": "identifier",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "disbursement_date",
+            "label": "Disbursement Date",
+            "type": "date",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "loan_principal_amount",
+            "label": "Loan Amount",
+            "type": "currency",
+            "unit": "INR",
+            "sortable": true
+          },
+          {
+            "key": "loan_status",
+            "label": "Loan Status",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          }
+        ],
+        "rows": [
+          {
+            "source_row": 15,
+            "customer_type": "Retail",
+            "city": "Ahmedabad",
+            "branch_id": "B11",
+            "disbursement_date": "2026-11-03",
+            "loan_principal_amount": 330000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 13,
+            "customer_type": "Retail",
+            "city": "Surat",
+            "branch_id": "B09",
+            "disbursement_date": "2026-10-25",
+            "loan_principal_amount": 220000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 14,
+            "customer_type": "SME",
+            "city": "Lucknow",
+            "branch_id": "B10",
+            "disbursement_date": "2026-10-14",
+            "loan_principal_amount": 640000.0,
+            "loan_status": "Closed"
+          },
+          {
+            "source_row": 8,
+            "customer_type": "Retail",
+            "city": "Nagpur",
+            "branch_id": "B07",
+            "disbursement_date": "2026-09-30",
+            "loan_principal_amount": 150000.0,
+            "loan_status": "Closed"
+          },
+          {
+            "source_row": 11,
+            "customer_type": "Retail",
+            "city": "Delhi",
+            "branch_id": "B08",
+            "disbursement_date": "2026-09-18",
+            "loan_principal_amount": 400000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 6,
+            "customer_type": "Retail",
+            "city": "Kochi",
+            "branch_id": "B05",
+            "disbursement_date": "2026-08-15",
+            "loan_principal_amount": 275000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 4,
+            "customer_type": "SME",
+            "city": "Chennai",
+            "branch_id": "B03",
+            "disbursement_date": "2026-07-21",
+            "loan_principal_amount": 900000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 5,
+            "customer_type": "Retail",
+            "city": "Kolkata",
+            "branch_id": "B04",
+            "disbursement_date": "2026-07-02",
+            "loan_principal_amount": 310000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 10,
+            "customer_type": "Retail",
+            "city": "Kolkata",
+            "branch_id": "B04",
+            "disbursement_date": "2026-07-02",
+            "loan_principal_amount": 310000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 3,
+            "customer_type": "Retail",
+            "city": "Mumbai",
+            "branch_id": "B02",
+            "disbursement_date": "2026-06-12",
+            "loan_principal_amount": 480000.0,
+            "loan_status": "Active"
+          },
+          {
+            "source_row": 2,
+            "customer_type": "Retail",
+            "city": "Pune",
+            "branch_id": "B01",
+            "disbursement_date": "2026-06-05",
+            "loan_principal_amount": 250000.0,
+            "loan_status": "Active"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "page_size": 20,
+          "total_rows": 11,
+          "total_pages": 1
+        },
+        "sort": {
+          "key": "disbursement_date",
+          "direction": "desc"
+        }
+      }
+    },
+    "meta": {
+      "sub_sector": "NBFCs",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "customer_id",
+        "customer_name",
+        "customer_type",
+        "city",
+        "branch_id",
+        "disbursement_date",
+        "loan_principal_amount",
+        "loan_status"
+      ],
+      "generated_at": "2026-12-19T09:05:43+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

@@ -1,0 +1,21 @@
+# Starter config. Duplicate key suits CUSTOMER-LEVEL data (one record per customer).
+# For loan-level data add loan_id to duplicate.key, otherwise repeat customers look like conflicts.
+key: nbfcs
+name: NBFCs
+sector: finance
+primary_date_field: disbursement_date
+entity_field: customer_id
+duplicate:
+  key: [customer_id, customer_name]
+  identifier_field: customer_id
+  flag_identifier_conflict: true
+fields:
+  - {name: customer_id, type: identifier, required: true, sensitive: true, aliases: [client_code, cust_id]}
+  - {name: customer_name, type: text, role: name, required: true, sensitive: true, aliases: [name, client_name]}
+  - {name: customer_type, type: category, aliases: [type]}
+  - {name: city, type: category, aliases: [town]}
+  - {name: branch_id, type: identifier, aliases: [branch]}
+  - {name: disbursement_date, type: date, required: true, aliases: [disbursed_on, disbursement]}
+  - {name: loan_principal_amount, label: Loan Amount, type: money, required: true, min: 0, outlier: true,
+     aliases: [loan_amount, principal]}
+  - {name: loan_status, type: category, aliases: [status]}

@@ -1,0 +1,32 @@
+# Layer 1: rules that apply to every sector and sub-sector.
+# Values marked PROPOSED are defaults awaiting confirmation (see README "Open decisions").
+locale: IN
+dayfirst: true                 # Indian data: 04/05/2026 means 4 May 2026
+flag_ambiguous_dates: false    # PROPOSED: when true, dates readable two ways are flagged instead
+min_date: 2000-01-01
+allow_future_dates: false
+min_periods: 3                 # confirmed: minimum 3 months before trends are shown
+period_frequency: month
+null_tokens: [""]
+fields: []
+duplicate:
+  key: []                      # duplicate check runs only where a sub-sector defines a key
+  identifier_field: null
+  flag_identifier_conflict: false
+outliers:
+  enabled: true                # PROPOSED: whole-dataset IQR, flag only, no peer groups in Release 1
+  method: iqr
+  k: 1.5
+  min_values: 8
+quality:
+  weights: {completeness: 0.40, validity: 0.35, uniqueness: 0.25}
+  bands: {good: 90, needs_review: 70}   # PROPOSED thresholds
+readiness:
+  blocked_ratio: 0.5
+analytics:
+  top_n: 5
+  correlation_min_n: 30
+  default_bins: 10
+  max_bins: 100
+consistency: []
+recommendations: []

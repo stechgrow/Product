@@ -1,0 +1,5 @@
+# Layer 2: Financial Services & FinTech. Customer details are sensitive here.
+library_industry: Financial Services & FinTech
+fields:
+  - {name: customer_id, type: identifier, sensitive: true, library: true}
+  - {name: customer_name, type: text, role: name, sensitive: true, library: true}

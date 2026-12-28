@@ -1,0 +1,221 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "status": "available",
+      "fields": [
+        "revenue_amount",
+        "expense_amount",
+        "cash_balance",
+        "funding_amount",
+        "employee_count",
+        "monthly_recurring_revenue",
+        "new_customers",
+        "acquisition_spend"
+      ],
+      "labels": [
+        "Revenue",
+        "Expenses",
+        "Cash Balance",
+        "Funding Raised",
+        "Employee Count",
+        "MRR",
+        "New Customers",
+        "Acquisition Spend"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.4898,
+          0.477,
+          -0.0498,
+          0.4881,
+          0.493,
+          -0.1126,
+          0.2893
+        ],
+        [
+          0.4898,
+          1.0,
+          0.9937,
+          -0.0659,
+          0.9978,
+          0.9988,
+          0.0493,
+          0.6866
+        ],
+        [
+          0.477,
+          0.9937,
+          1.0,
+          -0.0501,
+          0.9911,
+          0.9881,
+          0.0543,
+          0.6854
+        ],
+        [
+          -0.0498,
+          -0.0659,
+          -0.0501,
+          1.0,
+          -0.0665,
+          -0.066,
+          0.166,
+          0.0263
+        ],
+        [
+          0.4881,
+          0.9978,
+          0.9911,
+          -0.0665,
+          1.0,
+          0.998,
+          0.0565,
+          0.6967
+        ],
+        [
+          0.493,
+          0.9988,
+          0.9881,
+          -0.066,
+          0.998,
+          1.0,
+          0.0514,
+          0.6832
+        ],
+        [
+          -0.1126,
+          0.0493,
+          0.0543,
+          0.166,
+          0.0565,
+          0.0514,
+          1.0,
+          0.5578
+        ],
+        [
+          0.2893,
+          0.6866,
+          0.6854,
+          0.0263,
+          0.6967,
+          0.6832,
+          0.5578,
+          1.0
+        ]
+      ],
+      "pair_counts": [
+        [
+          69,
+          68,
+          68,
+          69,
+          68,
+          69,
+          69,
+          69
+        ],
+        [
+          68,
+          69,
+          68,
+          69,
+          68,
+          69,
+          69,
+          69
+        ],
+        [
+          68,
+          68,
+          69,
+          69,
+          68,
+          69,
+          69,
+          69
+        ],
+        [
+          69,
+          69,
+          69,
+          70,
+          69,
+          70,
+          70,
+          70
+        ],
+        [
+          68,
+          68,
+          68,
+          69,
+          69,
+          69,
+          69,
+          69
+        ],
+        [
+          69,
+          69,
+          69,
+          70,
+          69,
+          70,
+          70,
+          70
+        ],
+        [
+          69,
+          69,
+          69,
+          70,
+          69,
+          70,
+          70,
+          70
+        ],
+        [
+          69,
+          69,
+          69,
+          70,
+          69,
+          70,
+          70,
+          70
+        ]
+      ],
+      "min_rows_required": 30,
+      "method": "pearson"
+    },
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "organization_id",
+        "organization_name",
+        "sub_sector",
+        "funding_stage",
+        "date",
+        "revenue_amount",
+        "expense_amount",
+        "cash_balance",
+        "funding_amount",
+        "employee_count",
+        "monthly_recurring_revenue",
+        "new_customers",
+        "acquisition_spend"
+      ],
+      "generated_at": "2026-12-19T09:05:21+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

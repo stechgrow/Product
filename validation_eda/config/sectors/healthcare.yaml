@@ -1,0 +1,5 @@
+# Layer 2: Healthcare, Education & Professional Services. Patient details are sensitive here.
+library_industry: Healthcare, Education & Professional Services
+fields:
+  - {name: patient_id, type: identifier, sensitive: true, library: false}
+  - {name: patient_name, type: text, role: name, sensitive: true, library: false}

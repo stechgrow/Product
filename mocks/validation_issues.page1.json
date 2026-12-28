@@ -1,0 +1,141 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "issues": [
+        {
+          "issue_code": "CATEGORY_NOT_ALLOWED",
+          "severity": "warning",
+          "field": "sub_sector",
+          "source_row_number": 68,
+          "message": "'Sub-sector' has a value that is not in the allowed list.",
+          "affected_kpis": [],
+          "details": {
+            "value": "FinTech Startups",
+            "allowed": [
+              "SaaS Startups"
+            ]
+          }
+        },
+        {
+          "issue_code": "CURRENCY_NOT_DECLARED",
+          "severity": "warning",
+          "field": "funding_amount",
+          "source_row_number": null,
+          "message": "No currency found for 'Funding Raised'. Confirm the currency; none is assumed.",
+          "affected_kpis": [],
+          "details": {}
+        },
+        {
+          "issue_code": "DATE_INVALID",
+          "severity": "warning",
+          "field": "date",
+          "source_row_number": 58,
+          "message": "'Reporting Date' is not a valid date in day-first (DD/MM/YYYY) format (not a real calendar date).",
+          "affected_kpis": [
+            "Expense Trend",
+            "Net Cash Flow"
+          ],
+          "details": {}
+        },
+        {
+          "issue_code": "DATE_INVALID",
+          "severity": "warning",
+          "field": "date",
+          "source_row_number": 72,
+          "message": "'Reporting Date' is not a valid date in day-first (DD/MM/YYYY) format (not a real calendar date).",
+          "affected_kpis": [
+            "Expense Trend",
+            "Net Cash Flow"
+          ],
+          "details": {}
+        },
+        {
+          "issue_code": "DUPLICATE_KEY_CONFLICT",
+          "severity": "warning",
+          "field": "organization_id",
+          "source_row_number": 40,
+          "message": "Row 40 shares the same Startup ID, reporting period with row(s) 74 but other values differ; review needed.",
+          "affected_kpis": [],
+          "details": {
+            "conflicts_with_rows": [
+              74
+            ]
+          }
+        },
+        {
+          "issue_code": "DUPLICATE_KEY_CONFLICT",
+          "severity": "warning",
+          "field": "organization_id",
+          "source_row_number": 74,
+          "message": "Row 74 shares the same Startup ID, reporting period with row(s) 40 but other values differ; review needed.",
+          "affected_kpis": [],
+          "details": {
+            "conflicts_with_rows": [
+              40
+            ]
+          }
+        },
+        {
+          "issue_code": "DUPLICATE_ROW",
+          "severity": "warning",
+          "field": "organization_id",
+          "source_row_number": 73,
+          "message": "Row 73 repeats row 17 (same Startup ID, reporting period, identical record).",
+          "affected_kpis": [],
+          "details": {
+            "duplicate_of_row": 17
+          }
+        },
+        {
+          "issue_code": "INCONSISTENT_ATTRIBUTE",
+          "severity": "warning",
+          "field": "organization_name",
+          "source_row_number": 36,
+          "message": "'Startup Name' differs from the other rows that share the same 'Startup ID'.",
+          "affected_kpis": [],
+          "details": {}
+        }
+      ],
+      "counts": {
+        "total": 75,
+        "by_severity": {
+          "warning": 16,
+          "info": 59
+        },
+        "by_code": {
+          "CATEGORY_NOT_ALLOWED": 1,
+          "CURRENCY_NOT_DECLARED": 1,
+          "DATE_INVALID": 2,
+          "DUPLICATE_KEY_CONFLICT": 2,
+          "DUPLICATE_ROW": 1,
+          "INCONSISTENT_ATTRIBUTE": 2,
+          "LOOKS_LIKE_DATE_UNMAPPED": 1,
+          "NULL_REQUIRED": 2,
+          "OUTLIER": 56,
+          "PERIOD_GAP": 3,
+          "RANGE_VIOLATION": 1,
+          "TYPE_MISMATCH": 1,
+          "ZERO_VALUE": 2
+        }
+      },
+      "pagination": {
+        "page": 1,
+        "page_size": 8,
+        "total_issues": 75,
+        "total_pages": 10
+      }
+    },
+    "meta": {
+      "job_id": "f18dcd541da4",
+      "dataset_id": "saas",
+      "sub_sector": "SaaS Startups",
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

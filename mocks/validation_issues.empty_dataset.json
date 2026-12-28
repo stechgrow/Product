@@ -1,0 +1,14 @@
+{
+  "http_status": 409,
+  "body": {
+    "status": "unavailable",
+    "reason_code": "EMPTY_DATASET",
+    "reason": "The uploaded file has no data rows.",
+    "data": null,
+    "meta": {
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

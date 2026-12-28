@@ -1,0 +1,182 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "kpis": [
+        {
+          "kpi": "MRR",
+          "status": "ready",
+          "required_fields": [
+            {
+              "field": "monthly_recurring_revenue",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "ARR",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "annual_recurring_revenue",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "Customer Churn Rate",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "customer_churn_flag",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            },
+            {
+              "field": "customer_id",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "Trial Conversion Rate",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "trial_conversion_flag",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            },
+            {
+              "field": "customer_id",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "CAC",
+          "status": "ready",
+          "required_fields": [
+            {
+              "field": "acquisition_spend",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "field": "new_customers",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "LTV to CAC",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "customer_lifetime_value",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            },
+            {
+              "field": "customer_acquisition_cost",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "Expense Trend",
+          "status": "warning",
+          "required_fields": [
+            {
+              "field": "expense_amount",
+              "status": "warning",
+              "reason": "0 missing and 1 invalid value(s)."
+            },
+            {
+              "field": "date",
+              "status": "warning",
+              "reason": "0 missing and 2 invalid value(s)."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "Net Cash Flow",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "cash_inflow",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            },
+            {
+              "field": "cash_outflow",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            },
+            {
+              "field": "date",
+              "status": "warning",
+              "reason": "0 missing and 2 invalid value(s)."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "Receivables",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "outstanding_amount",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        },
+        {
+          "kpi": "Employee Headcount",
+          "status": "blocked",
+          "required_fields": [
+            {
+              "field": "employee_id",
+              "status": "blocked",
+              "reason": "No column is mapped to this field."
+            }
+          ],
+          "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+        }
+      ]
+    },
+    "meta": {
+      "job_id": "f18dcd541da4",
+      "dataset_id": "saas",
+      "sub_sector": "SaaS Startups",
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": [
+      {
+        "code": "DECLARE_CURRENCY",
+        "message": "Confirm the currency for 'Funding Raised'. No currency is assumed.",
+        "field": "funding_amount",
+        "source": "engine"
+      }
+    ]
+  }
+}

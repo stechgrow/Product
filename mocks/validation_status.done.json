@@ -1,0 +1,22 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "job_id": "f18dcd541da4",
+      "job_status": "done",
+      "reason_code": null,
+      "reason": null,
+      "created_at": "2026-12-19T09:05:21+00:00",
+      "finished_at": "2026-12-19T09:05:21+00:00"
+    },
+    "meta": {
+      "dataset_id": "saas",
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

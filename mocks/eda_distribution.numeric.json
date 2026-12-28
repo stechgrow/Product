@@ -1,0 +1,68 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "status": "available",
+      "field": "revenue_amount",
+      "label": "Distribution of Revenue",
+      "unit": "INR lakh",
+      "bins": [
+        {
+          "from": 0.0,
+          "to": 187.5,
+          "count": 57
+        },
+        {
+          "from": 187.5,
+          "to": 375.0,
+          "count": 11
+        },
+        {
+          "from": 375.0,
+          "to": 562.5,
+          "count": 0
+        },
+        {
+          "from": 562.5,
+          "to": 750.0,
+          "count": 0
+        },
+        {
+          "from": 750.0,
+          "to": 937.5,
+          "count": 0
+        },
+        {
+          "from": 937.5,
+          "to": 1125.0,
+          "count": 0
+        },
+        {
+          "from": 1125.0,
+          "to": 1312.5,
+          "count": 0
+        },
+        {
+          "from": 1312.5,
+          "to": 1500.0,
+          "count": 1
+        }
+      ]
+    },
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "revenue_amount"
+      ],
+      "generated_at": "2026-12-19T09:05:21+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

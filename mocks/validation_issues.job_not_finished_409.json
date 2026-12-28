@@ -1,0 +1,14 @@
+{
+  "http_status": 409,
+  "body": {
+    "status": "unavailable",
+    "reason_code": "JOB_NOT_FINISHED",
+    "reason": "The validation job is queued. Try again shortly.",
+    "data": null,
+    "meta": {
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

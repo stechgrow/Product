@@ -1,0 +1,14 @@
+{
+  "http_status": 403,
+  "body": {
+    "status": "error",
+    "reason_code": "FORBIDDEN",
+    "reason": "You do not have access to this action.",
+    "data": null,
+    "meta": {
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

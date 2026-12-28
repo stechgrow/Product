@@ -1,0 +1,21 @@
+{
+  "http_status": 409,
+  "body": {
+    "status": "unavailable",
+    "reason_code": "VALIDATION_REQUIRED",
+    "reason": "Validation has not been run for this dataset yet.",
+    "data": null,
+    "meta": {
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": [
+      {
+        "code": "RUN_VALIDATION",
+        "message": "Run validation first, then reload.",
+        "field": null,
+        "source": "engine"
+      }
+    ]
+  }
+}

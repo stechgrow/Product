@@ -1,0 +1,451 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "dataset": {
+        "row_count": 24,
+        "date_range": {
+          "start": "2026-06-30",
+          "end": "2026-07-31"
+        },
+        "periods_available": 2
+      },
+      "summary_cards": [
+        {
+          "status": "available",
+          "field": "revenue_amount",
+          "label": "Revenue",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 23,
+            "missing": 1,
+            "sum": 1722.74,
+            "mean": 74.9017,
+            "median": 14.89,
+            "min": 0.0,
+            "max": 311.83,
+            "std": 111.7704
+          }
+        },
+        {
+          "status": "available",
+          "field": "expense_amount",
+          "label": "Expenses",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": 3683.06,
+            "mean": 153.4608,
+            "median": 32.44,
+            "min": 7.36,
+            "max": 642.31,
+            "std": 227.5669
+          }
+        },
+        {
+          "status": "available",
+          "field": "cash_balance",
+          "label": "Cash Balance",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": 53806.87,
+            "mean": 2241.9529,
+            "median": 428.52,
+            "min": 82.36,
+            "max": 9354.62,
+            "std": 3281.027
+          }
+        },
+        {
+          "status": "available",
+          "field": "funding_amount",
+          "label": "Funding Raised",
+          "unit": null,
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0
+          }
+        },
+        {
+          "status": "available",
+          "field": "employee_count",
+          "label": "Employee Count",
+          "unit": null,
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": null,
+            "mean": 71.2917,
+            "median": 20.5,
+            "min": 5.0,
+            "max": 272.0,
+            "std": 94.1758
+          }
+        },
+        {
+          "status": "available",
+          "field": "monthly_recurring_revenue",
+          "label": "MRR",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": 1597.36,
+            "mean": 66.5567,
+            "median": 13.07,
+            "min": 0.0,
+            "max": 286.88,
+            "std": 101.2272
+          }
+        },
+        {
+          "status": "available",
+          "field": "new_customers",
+          "label": "New Customers",
+          "unit": "count",
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": 202.0,
+            "mean": 8.4167,
+            "median": 9.0,
+            "min": 2.0,
+            "max": 15.0,
+            "std": 3.7174
+          }
+        },
+        {
+          "status": "available",
+          "field": "acquisition_spend",
+          "label": "Acquisition Spend",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 24,
+            "missing": 0,
+            "sum": 765.52,
+            "mean": 31.8967,
+            "median": 15.25,
+            "min": 4.07,
+            "max": 157.48,
+            "std": 36.0342
+          }
+        }
+      ],
+      "charts": {
+        "trend": {
+          "status": "insufficient_data",
+          "reason_code": "INSUFFICIENT_PERIODS",
+          "reason": "Only 2 reporting month(s) have data. At least 3 are needed to show a trend.",
+          "field": "revenue_amount",
+          "label": "Revenue",
+          "min_periods_required": 3,
+          "periods_found": 2,
+          "points": null
+        },
+        "breakdown": {
+          "status": "available",
+          "field": "revenue_amount",
+          "dimension": "funding_stage",
+          "label": "Revenue by Funding Stage",
+          "unit": "INR lakh",
+          "aggregation": "sum",
+          "top_n": 5,
+          "items": [
+            {
+              "label": "Series B",
+              "value": 1227.76
+            },
+            {
+              "label": "Series A",
+              "value": 391.49
+            },
+            {
+              "label": "Seed",
+              "value": 89.93
+            },
+            {
+              "label": "Pre-Seed",
+              "value": 13.56
+            }
+          ]
+        },
+        "distribution": {
+          "status": "available",
+          "field": "revenue_amount",
+          "label": "Distribution of Revenue",
+          "unit": "INR lakh",
+          "bins": [
+            {
+              "from": 0.0,
+              "to": 31.183,
+              "count": 13
+            },
+            {
+              "from": 31.183,
+              "to": 62.366,
+              "count": 2
+            },
+            {
+              "from": 62.366,
+              "to": 93.549,
+              "count": 4
+            },
+            {
+              "from": 93.549,
+              "to": 124.732,
+              "count": 0
+            },
+            {
+              "from": 124.732,
+              "to": 155.915,
+              "count": 0
+            },
+            {
+              "from": 155.915,
+              "to": 187.098,
+              "count": 0
+            },
+            {
+              "from": 187.098,
+              "to": 218.281,
+              "count": 0
+            },
+            {
+              "from": 218.281,
+              "to": 249.464,
+              "count": 0
+            },
+            {
+              "from": 249.464,
+              "to": 280.647,
+              "count": 0
+            },
+            {
+              "from": 280.647,
+              "to": 311.83,
+              "count": 4
+            }
+          ]
+        }
+      },
+      "table": {
+        "status": "available",
+        "columns": [
+          {
+            "key": "organization_id",
+            "label": "Startup ID",
+            "type": "identifier",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "organization_name",
+            "label": "Startup Name",
+            "type": "text",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "sub_sector",
+            "label": "Sub-sector",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "funding_stage",
+            "label": "Funding Stage",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "date",
+            "label": "Reporting Date",
+            "type": "date",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "revenue_amount",
+            "label": "Revenue",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "expense_amount",
+            "label": "Expenses",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "cash_balance",
+            "label": "Cash Balance",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "funding_amount",
+            "label": "Funding Raised",
+            "type": "currency",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "employee_count",
+            "label": "Employee Count",
+            "type": "number",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "monthly_recurring_revenue",
+            "label": "MRR",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "new_customers",
+            "label": "New Customers",
+            "type": "number",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "acquisition_spend",
+            "label": "Acquisition Spend",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          }
+        ],
+        "rows": [
+          {
+            "source_row": 3,
+            "organization_id": "SG-SAAS-001",
+            "organization_name": "Nimbus Metrics",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-07-31",
+            "revenue_amount": 0.0,
+            "expense_amount": 7.43,
+            "cash_balance": 82.36,
+            "funding_amount": 0.0,
+            "employee_count": 5.0,
+            "monthly_recurring_revenue": 0.0,
+            "new_customers": 12.0,
+            "acquisition_spend": 15.17
+          },
+          {
+            "source_row": 5,
+            "organization_id": "SG-SAAS-002",
+            "organization_name": "Quillbase",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-07-31",
+            "revenue_amount": 3.82,
+            "expense_amount": 10.45,
+            "cash_balance": 123.02,
+            "funding_amount": 0.0,
+            "employee_count": 7.0,
+            "monthly_recurring_revenue": 3.51,
+            "new_customers": 11.0,
+            "acquisition_spend": 9.92
+          },
+          {
+            "source_row": 7,
+            "organization_id": "SG-SAAS-003",
+            "organization_name": "Orbit Ledger",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-07-31",
+            "revenue_amount": 3.34,
+            "expense_amount": 9.14,
+            "cash_balance": 107.56,
+            "funding_amount": 0.0,
+            "employee_count": 6.0,
+            "monthly_recurring_revenue": 3.07,
+            "new_customers": 6.0,
+            "acquisition_spend": 4.92
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "page_size": 3,
+          "total_rows": 24,
+          "total_pages": 8
+        },
+        "sort": {
+          "key": "date",
+          "direction": "desc"
+        }
+      }
+    },
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "organization_id",
+        "organization_name",
+        "sub_sector",
+        "funding_stage",
+        "date",
+        "revenue_amount",
+        "expense_amount",
+        "cash_balance",
+        "funding_amount",
+        "employee_count",
+        "monthly_recurring_revenue",
+        "new_customers",
+        "acquisition_spend"
+      ],
+      "generated_at": "2026-12-19T09:05:21+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [
+      {
+        "code": "INVALID_VALUES",
+        "severity": "warning",
+        "field": "sub_sector",
+        "message": "1 invalid value(s) in Sub-sector were left out of the calculations."
+      },
+      {
+        "code": "NULL_REQUIRED",
+        "severity": "warning",
+        "field": "revenue_amount",
+        "message": "1 value(s) are missing in Revenue. They are not counted as zero."
+      }
+    ],
+    "recommendations": [
+      {
+        "code": "DECLARE_CURRENCY",
+        "message": "Confirm the currency for 'Funding Raised'. No currency is assumed.",
+        "field": "funding_amount",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_MORE_PERIODS",
+        "message": "Upload at least 3 months of data to see trends (2 found).",
+        "field": null,
+        "source": "engine"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "row_count": 73,
+      "rows_used_in_analysis": 70,
+      "rows_excluded_from_analysis": 3,
+      "mapped_field_count": 13,
+      "unmapped_columns": [
+        "Last Login"
+      ],
+      "required_fields_missing": [],
+      "date_range": {
+        "start": "2026-06-30",
+        "end": "2026-11-30"
+      },
+      "periods_available": 6,
+      "missing_by_field": {
+        "organization_id": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        },
+        "organization_name": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        },
+        "sub_sector": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 1
+        },
+        "funding_stage": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        },
+        "date": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 2
+        },
+        "revenue_amount": {
+          "missing": 1,
+          "missing_ratio": 0.0137,
+          "invalid": 0
+        },
+        "expense_amount": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 1
+        },
+        "cash_balance": {
+          "missing": 1,
+          "missing_ratio": 0.0137,
+          "invalid": 0
+        },
+        "funding_amount": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        },
+        "employee_count": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 1
+        },
+        "monthly_recurring_revenue": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        },
+        "new_customers": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        },
+        "acquisition_spend": {
+          "missing": 0,
+          "missing_ratio": 0.0,
+          "invalid": 0
+        }
+      },
+      "duplicates": {
+        "configured": true,
+        "applied": true,
+        "skipped_reason": null,
+        "duplicate_rows": 1,
+        "key_conflict_rows": 2,
+        "identifier_conflict_rows": 0
+      },
+      "exclusion_policy": "Duplicates are flagged, never deleted. For calculations the first of identical duplicate rows is used and key-conflict rows are held out until reviewed."
+    },
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "organization_id",
+        "organization_name",
+        "sub_sector",
+        "funding_stage",
+        "date",
+        "revenue_amount",
+        "expense_amount",
+        "cash_balance",
+        "funding_amount",
+        "employee_count",
+        "monthly_recurring_revenue",
+        "new_customers",
+        "acquisition_spend"
+      ],
+      "generated_at": "2026-12-19T09:05:21+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [],
+    "recommendations": [
+      {
+        "code": "DECLARE_CURRENCY",
+        "message": "Confirm the currency for 'Funding Raised'. No currency is assumed.",
+        "field": "funding_amount",
+        "source": "engine"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_note": "Derived by hand from the planted problems. SYNTHETIC data.",
+  "row_count": 73,
+  "quality": {
+    "completeness": 99.7,
+    "validity": 99.3,
+    "uniqueness": 97.3,
+    "overall_score": 99.0,
+    "band": "good",
+    "counts": {
+      "required_cells": 730,
+      "required_missing": 2,
+      "checked_cells": 728,
+      "invalid_cells": 5,
+      "surplus_rows": 2
+    }
+  },
+  "expected_issue_counts": {
+    "NULL_REQUIRED": 2,
+    "TYPE_MISMATCH": 1,
+    "RANGE_VIOLATION": 1,
+    "DATE_INVALID": 2,
+    "CATEGORY_NOT_ALLOWED": 1,
+    "INCONSISTENT_ATTRIBUTE": 2,
+    "DUPLICATE_ROW": 1,
+    "DUPLICATE_KEY_CONFLICT": 2,
+    "PERIOD_GAP": 3,
+    "ZERO_VALUE": 2,
+    "CURRENCY_NOT_DECLARED": 1,
+    "LOOKS_LIKE_DATE_UNMAPPED": 1
+  },
+  "planted": {
+    "NULL_REQUIRED": [
+      27,
+      7
+    ],
+    "TYPE_MISMATCH": [
+      46
+    ],
+    "RANGE_VIOLATION": [
+      54
+    ],
+    "DATE_INVALID": [
+      58,
+      72
+    ],
+    "CATEGORY_NOT_ALLOWED": [
+      68
+    ],
+    "INCONSISTENT_ATTRIBUTE": [
+      68,
+      36
+    ],
+    "DUPLICATE_ROW": [
+      73
+    ],
+    "DUPLICATE_KEY_CONFLICT": [
+      40,
+      74
+    ],
+    "ZERO_VALUE": [
+      2,
+      3
+    ],
+    "OUTLIER_must_include": [
+      25
+    ],
+    "PERIOD_GAP_entities_first_rows": [
+      38,
+      56,
+      62
+    ]
+  },
+  "analytics": {
+    "rows_used_in_analysis": 70,
+    "rows_excluded": 3,
+    "periods_available": 6,
+    "trend_partial_periods": 4,
+    "revenue_card_missing": 1
+  },
+  "outlier_note": "Peer-group comparison is intentionally not built in Release 1, so whole-dataset IQR also flags the large Series B companies. This is expected and is listed here so nobody is surprised."
+}

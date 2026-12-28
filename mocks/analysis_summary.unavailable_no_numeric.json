@@ -1,0 +1,89 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "unavailable",
+    "reason_code": "NO_NUMERIC_FIELDS",
+    "reason": "No numeric columns with valid values are mapped, so there is nothing to summarise.",
+    "data": null,
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "organization_id",
+        "organization_name"
+      ],
+      "generated_at": "2026-12-19T09:05:21+00:00",
+      "currency": null,
+      "currency_source": null
+    },
+    "warnings": [],
+    "recommendations": [
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Sub-sector'.",
+        "field": "sub_sector",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Funding Stage'.",
+        "field": "funding_stage",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Reporting Date'. This unlocks: Expense Trend, Net Cash Flow.",
+        "field": "date",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Revenue'.",
+        "field": "revenue_amount",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Expenses'. This unlocks: Expense Trend.",
+        "field": "expense_amount",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Cash Balance'.",
+        "field": "cash_balance",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Funding Raised'.",
+        "field": "funding_amount",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_COLUMN",
+        "message": "Add a column for 'Employee Count'.",
+        "field": "employee_count",
+        "source": "engine"
+      },
+      {
+        "code": "ADD_UNIQUE_ID",
+        "message": "Add a unique ID column so duplicates can be checked. A name alone is not enough.",
+        "field": null,
+        "source": "engine"
+      },
+      {
+        "code": "ADD_DATE_COLUMN",
+        "message": "Add a date column to see trends over time.",
+        "field": null,
+        "source": "engine"
+      },
+      {
+        "code": "ADD_CATEGORY_COLUMN",
+        "message": "Add a category column (for example a plan, product or region) to see a breakdown.",
+        "field": null,
+        "source": "engine"
+      }
+    ]
+  }
+}

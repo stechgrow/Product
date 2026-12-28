@@ -1,0 +1,43 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "status": "available",
+      "field": "funding_stage",
+      "label": "Distribution of Funding Stage",
+      "categories": [
+        {
+          "label": "Seed",
+          "count": 23
+        },
+        {
+          "label": "Pre-Seed",
+          "count": 18
+        },
+        {
+          "label": "Series A",
+          "count": 18
+        },
+        {
+          "label": "Series B",
+          "count": 11
+        }
+      ]
+    },
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "funding_stage"
+      ],
+      "generated_at": "2026-12-19T09:05:21+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}

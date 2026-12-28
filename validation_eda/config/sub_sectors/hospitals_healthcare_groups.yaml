@@ -1,0 +1,25 @@
+# Layer 3: Hospitals & Healthcare Groups (follows docs/config_guide.md; no code changes).
+key: hospitals_healthcare_groups
+name: Hospitals & Healthcare Groups
+sector: healthcare
+primary_date_field: admission_date
+entity_field: admission_id
+duplicate:
+  key: [admission_id, patient_id, patient_name]
+  identifier_field: admission_id
+  flag_identifier_conflict: true
+consistency:
+  - {identifier: patient_id, fields: [patient_name]}
+fields:
+  - {name: admission_id, type: identifier, required: true, aliases: [admission]}
+  - {name: patient_id, type: identifier, required: true, sensitive: true, library: true, aliases: [patient]}
+  - {name: patient_name, type: text, role: name, required: true, sensitive: true, library: false}
+  - {name: department_id, label: Department, type: category, aliases: [department]}
+  - {name: admission_date, type: date, required: true}
+  - {name: discharge_date, type: date, required: true}
+  - {name: bed_type, type: category}
+  - {name: billing_amount, label: Billing Amount, type: money, required: true, min: 0, outlier: true, trend: true,
+     aliases: [billing]}
+  - {name: payment_status, type: category, allowed: [Paid, Partial, Pending]}
+  - {name: waiting_time_minutes, label: Waiting Time, type: integer, min: 0, unit: minutes, aliases: [waiting_time]}
+  - {name: patient_feedback_score, label: Patient Feedback Score, type: integer, min: 1, max: 5, agg: mean}

@@ -1,0 +1,31 @@
+{
+  "_note": "Derived by hand. SYNTHETIC customer data. Names/IDs must never appear in issue messages.",
+  "row_count": 14,
+  "quality": {
+    "completeness": 100.0,
+    "validity": 100.0,
+    "uniqueness": 85.7,
+    "overall_score": 96.4
+  },
+  "expected_issue_counts": {
+    "DUPLICATE_ROW": 1,
+    "DUPLICATE_KEY_CONFLICT": 3
+  },
+  "planted": {
+    "DUPLICATE_ROW": [
+      9
+    ],
+    "DUPLICATE_KEY_CONFLICT": [
+      7,
+      12,
+      10
+    ],
+    "not_flagged_same_name_different_id": [
+      6,
+      11
+    ]
+  },
+  "analytics": {
+    "rows_used_in_analysis": 11
+  }
+}

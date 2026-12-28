@@ -1,0 +1,37 @@
+# First test sub-sector. Startup x month grain (one row per startup per reporting month).
+# Required fields = the 10 columns in the team lead's pilot list.
+key: saas_startups
+name: SaaS Startups
+sector: startups
+primary_date_field: date
+entity_field: organization_id
+duplicate:
+  key: [organization_id, period]     # one record per startup per month
+consistency:
+  - {identifier: organization_id, fields: [organization_name, sub_sector]}
+fields:
+  - {name: organization_id, label: Startup ID, type: identifier, required: true, library: false,
+     aliases: [startup_id, company_id, id]}
+  - {name: organization_name, label: Startup Name, type: text, role: name, required: true, library: false,
+     aliases: [startup_name, company_name, name]}
+  - {name: sub_sector, label: Sub-sector, type: category, required: true, library: false,
+     allowed: [SaaS Startups], aliases: [subsector, sub_sector]}
+  - {name: funding_stage, label: Funding Stage, type: category, required: true, library: false,
+     aliases: [stage]}
+  - {name: date, label: Reporting Date, type: date, required: true,
+     aliases: [reporting_date, month, period, as_of_date]}
+  # PROPOSED: min 0 for flows. Revisit if refunds/credit notes are allowed.
+  - {name: revenue_amount, label: Revenue, type: money, required: true, min: 0, flag_zero: true,
+     trend: true, outlier: true, aliases: [revenue, total_revenue, sales]}
+  - {name: expense_amount, label: Expenses, type: money, required: true, min: 0, trend: true, outlier: true,
+     aliases: [expenses, expense, total_expenses, costs]}
+  - {name: cash_balance, label: Cash Balance, type: money, required: true, outlier: true, aliases: [cash]}
+  - {name: funding_amount, label: Funding Raised, type: money, required: true, min: 0,
+     aliases: [funding_raised, funding]}
+  - {name: employee_count, label: Employee Count, type: integer, required: true, min: 0, outlier: true,
+     aliases: [employees, headcount]}
+  - {name: monthly_recurring_revenue, label: MRR, type: money, min: 0, trend: true, outlier: true,
+     aliases: [mrr]}
+  - {name: new_customers, label: New Customers, type: count, min: 0, aliases: [new_customer_count]}
+  - {name: acquisition_spend, label: Acquisition Spend, type: money, min: 0,
+     aliases: [marketing_spend, cac_spend]}

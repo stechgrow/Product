@@ -1,0 +1,56 @@
+{
+  "http_status": 200,
+  "body": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "overall_score": 99.0,
+      "band": "good",
+      "components": {
+        "completeness": {
+          "score": 99.7,
+          "weight": 0.4,
+          "effective_weight": 0.4,
+          "numerator": 728,
+          "denominator": 730,
+          "meaning": "required cells that have a value / required cells"
+        },
+        "validity": {
+          "score": 99.3,
+          "weight": 0.35,
+          "effective_weight": 0.35,
+          "numerator": 723,
+          "denominator": 728,
+          "meaning": "valid cells / cells checked against a rule"
+        },
+        "uniqueness": {
+          "score": 97.3,
+          "weight": 0.25,
+          "effective_weight": 0.25,
+          "numerator": 71,
+          "denominator": 73,
+          "meaning": "rows that are not surplus duplicates / total rows",
+          "applied": true
+        }
+      },
+      "explanation": "Score = 40% x completeness (99.7) + 35% x validity (99.3) + 25% x uniqueness (97.3) = 99.0. Outliers, zero values and period gaps are shown as flags and do not change the score.",
+      "weights_source": "config"
+    },
+    "meta": {
+      "job_id": "f18dcd541da4",
+      "dataset_id": "saas",
+      "sub_sector": "SaaS Startups",
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": [
+      {
+        "code": "DECLARE_CURRENCY",
+        "message": "Confirm the currency for 'Funding Raised'. No currency is assumed.",
+        "field": "funding_amount",
+        "source": "engine"
+      }
+    ]
+  }
+}

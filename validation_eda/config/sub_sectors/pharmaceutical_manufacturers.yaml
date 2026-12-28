@@ -1,0 +1,26 @@
+# Layer 3: Pharmaceutical Manufacturers (follows docs/config_guide.md; no code changes).
+key: pharmaceutical_manufacturers
+name: Pharmaceutical Manufacturers
+sector: manufacturing
+allow_future_dates: true
+primary_date_field: batch_start_date
+entity_field: batch_id
+duplicate:
+  key: [batch_id, medicine_name]
+  identifier_field: batch_id
+  flag_identifier_conflict: true
+fields:
+  - {name: batch_id, type: identifier, required: true}
+  - {name: medicine_name, type: category, required: true}
+  - {name: batch_start_date, type: date, required: true}
+  - {name: batch_end_date, type: date, required: true}
+  - {name: raw_material_quantity, type: number, min: 0}
+  - {name: production_quantity, label: Production Quantity, type: number, required: true, min: 0, unit: kg,
+     aliases: [production_qty]}
+  - {name: rejected_quantity, label: Rejected Quantity, type: number, required: true, min: 0, unit: kg,
+     aliases: [rejected_qty]}
+  - {name: quality_test_status, type: category, allowed: [Passed, Failed, Pending]}
+  - {name: expiry_date, type: date, required: true}
+  - {name: production_cost, label: Production Cost, type: money, required: true, min: 0, outlier: true, trend: true,
+     aliases: [cost]}
+  - {name: machine_id, type: identifier}

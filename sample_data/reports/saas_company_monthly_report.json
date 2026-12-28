@@ -1,0 +1,2209 @@
+{
+  "sub_sector": "saas_startups",
+  "row_count": 73,
+  "quality": {
+    "overall_score": 99.0,
+    "band": "good",
+    "components": {
+      "completeness": {
+        "score": 99.7,
+        "weight": 0.4,
+        "effective_weight": 0.4,
+        "numerator": 728,
+        "denominator": 730,
+        "meaning": "required cells that have a value / required cells"
+      },
+      "validity": {
+        "score": 99.3,
+        "weight": 0.35,
+        "effective_weight": 0.35,
+        "numerator": 723,
+        "denominator": 728,
+        "meaning": "valid cells / cells checked against a rule"
+      },
+      "uniqueness": {
+        "score": 97.3,
+        "weight": 0.25,
+        "effective_weight": 0.25,
+        "numerator": 71,
+        "denominator": 73,
+        "meaning": "rows that are not surplus duplicates / total rows",
+        "applied": true
+      }
+    },
+    "explanation": "Score = 40% x completeness (99.7) + 35% x validity (99.3) + 25% x uniqueness (97.3) = 99.0. Outliers, zero values and period gaps are shown as flags and do not change the score.",
+    "weights_source": "config"
+  },
+  "issue_counts": {
+    "total": 75,
+    "by_severity": {
+      "warning": 16,
+      "info": 59
+    },
+    "by_code": {
+      "CATEGORY_NOT_ALLOWED": 1,
+      "CURRENCY_NOT_DECLARED": 1,
+      "DATE_INVALID": 2,
+      "DUPLICATE_KEY_CONFLICT": 2,
+      "DUPLICATE_ROW": 1,
+      "INCONSISTENT_ATTRIBUTE": 2,
+      "LOOKS_LIKE_DATE_UNMAPPED": 1,
+      "NULL_REQUIRED": 2,
+      "OUTLIER": 56,
+      "PERIOD_GAP": 3,
+      "RANGE_VIOLATION": 1,
+      "TYPE_MISMATCH": 1,
+      "ZERO_VALUE": 2
+    }
+  },
+  "issues": [
+    {
+      "issue_code": "CATEGORY_NOT_ALLOWED",
+      "severity": "warning",
+      "field": "sub_sector",
+      "source_row_number": 68,
+      "message": "'Sub-sector' has a value that is not in the allowed list.",
+      "affected_kpis": [],
+      "details": {
+        "value": "FinTech Startups",
+        "allowed": [
+          "SaaS Startups"
+        ]
+      }
+    },
+    {
+      "issue_code": "CURRENCY_NOT_DECLARED",
+      "severity": "warning",
+      "field": "funding_amount",
+      "source_row_number": null,
+      "message": "No currency found for 'Funding Raised'. Confirm the currency; none is assumed.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "DATE_INVALID",
+      "severity": "warning",
+      "field": "date",
+      "source_row_number": 58,
+      "message": "'Reporting Date' is not a valid date in day-first (DD/MM/YYYY) format (not a real calendar date).",
+      "affected_kpis": [
+        "Expense Trend",
+        "Net Cash Flow"
+      ],
+      "details": {}
+    },
+    {
+      "issue_code": "DATE_INVALID",
+      "severity": "warning",
+      "field": "date",
+      "source_row_number": 72,
+      "message": "'Reporting Date' is not a valid date in day-first (DD/MM/YYYY) format (not a real calendar date).",
+      "affected_kpis": [
+        "Expense Trend",
+        "Net Cash Flow"
+      ],
+      "details": {}
+    },
+    {
+      "issue_code": "DUPLICATE_KEY_CONFLICT",
+      "severity": "warning",
+      "field": "organization_id",
+      "source_row_number": 40,
+      "message": "Row 40 shares the same Startup ID, reporting period with row(s) 74 but other values differ; review needed.",
+      "affected_kpis": [],
+      "details": {
+        "conflicts_with_rows": [
+          74
+        ]
+      }
+    },
+    {
+      "issue_code": "DUPLICATE_KEY_CONFLICT",
+      "severity": "warning",
+      "field": "organization_id",
+      "source_row_number": 74,
+      "message": "Row 74 shares the same Startup ID, reporting period with row(s) 40 but other values differ; review needed.",
+      "affected_kpis": [],
+      "details": {
+        "conflicts_with_rows": [
+          40
+        ]
+      }
+    },
+    {
+      "issue_code": "DUPLICATE_ROW",
+      "severity": "warning",
+      "field": "organization_id",
+      "source_row_number": 73,
+      "message": "Row 73 repeats row 17 (same Startup ID, reporting period, identical record).",
+      "affected_kpis": [],
+      "details": {
+        "duplicate_of_row": 17
+      }
+    },
+    {
+      "issue_code": "INCONSISTENT_ATTRIBUTE",
+      "severity": "warning",
+      "field": "organization_name",
+      "source_row_number": 36,
+      "message": "'Startup Name' differs from the other rows that share the same 'Startup ID'.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "INCONSISTENT_ATTRIBUTE",
+      "severity": "warning",
+      "field": "sub_sector",
+      "source_row_number": 68,
+      "message": "'Sub-sector' differs from the other rows that share the same 'Startup ID'.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "NULL_REQUIRED",
+      "severity": "warning",
+      "field": "cash_balance",
+      "source_row_number": 7,
+      "message": "A required value is missing in 'Cash Balance'.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "NULL_REQUIRED",
+      "severity": "warning",
+      "field": "revenue_amount",
+      "source_row_number": 27,
+      "message": "A required value is missing in 'Revenue'.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "PERIOD_GAP",
+      "severity": "warning",
+      "field": "date",
+      "source_row_number": 38,
+      "message": "An entity is missing 1 period(s) between 2026-06 and 2026-11.",
+      "affected_kpis": [
+        "Expense Trend",
+        "Net Cash Flow"
+      ],
+      "details": {
+        "missing_periods": [
+          "2026-08"
+        ]
+      }
+    },
+    {
+      "issue_code": "PERIOD_GAP",
+      "severity": "warning",
+      "field": "date",
+      "source_row_number": 56,
+      "message": "An entity is missing 1 period(s) between 2026-06 and 2026-11.",
+      "affected_kpis": [
+        "Expense Trend",
+        "Net Cash Flow"
+      ],
+      "details": {
+        "missing_periods": [
+          "2026-08"
+        ]
+      }
+    },
+    {
+      "issue_code": "PERIOD_GAP",
+      "severity": "warning",
+      "field": "date",
+      "source_row_number": 62,
+      "message": "An entity is missing 1 period(s) between 2026-06 and 2026-11.",
+      "affected_kpis": [
+        "Expense Trend",
+        "Net Cash Flow"
+      ],
+      "details": {
+        "missing_periods": [
+          "2026-09"
+        ]
+      }
+    },
+    {
+      "issue_code": "RANGE_VIOLATION",
+      "severity": "warning",
+      "field": "employee_count",
+      "source_row_number": 54,
+      "message": "'Employee Count' is below the allowed minimum (0).",
+      "affected_kpis": [],
+      "details": {
+        "value": -5.0,
+        "minimum": 0
+      }
+    },
+    {
+      "issue_code": "TYPE_MISMATCH",
+      "severity": "warning",
+      "field": "expense_amount",
+      "source_row_number": 46,
+      "message": "Text found where a number is expected in 'Expenses'.",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": "N/A"
+      }
+    },
+    {
+      "issue_code": "LOOKS_LIKE_DATE_UNMAPPED",
+      "severity": "info",
+      "field": "Last Login",
+      "source_row_number": null,
+      "message": "Column 'Last Login' is not mapped but most of its values look like dates. This is only a suggestion; the mapping was not changed.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 25,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 1500.0,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 62,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 302.75,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 62,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 636.01,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 62,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 9354.62,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 62,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 266.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 62,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 278.53,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 63,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 311.83,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 63,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 642.31,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 63,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 9024.14,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 63,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 272.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 63,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 286.88,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 64,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 321.18,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 64,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 648.6,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 64,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 8696.72,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 64,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 277.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 64,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 295.49,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 65,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 340.74,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 65,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 661.2,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 65,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 8052.18,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 65,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 288.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 65,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 313.48,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 66,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 350.97,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 66,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 667.5,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 66,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 7735.65,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 66,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 294.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 66,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 322.89,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 67,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 302.06,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 67,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 634.57,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 67,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 9333.41,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 67,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 266.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 67,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 277.9,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 68,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 311.12,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 68,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 640.85,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 68,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 9003.68,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 68,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 271.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 68,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 286.23,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 69,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 320.46,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 69,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 647.13,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 69,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 8677.01,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 69,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 277.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 69,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 294.82,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 70,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 330.07,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 70,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 653.42,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 70,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 8353.66,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 70,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 282.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 70,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 303.66,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 71,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 339.97,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 71,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 659.7,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 71,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 8033.93,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 71,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 288.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 71,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 312.77,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 72,
+      "message": "'Revenue' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 350.17,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "expense_amount",
+      "source_row_number": 72,
+      "message": "'Expenses' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "Expense Trend"
+      ],
+      "details": {
+        "value": 665.98,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "cash_balance",
+      "source_row_number": 72,
+      "message": "'Cash Balance' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 7718.12,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "employee_count",
+      "source_row_number": 72,
+      "message": "'Employee Count' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [],
+      "details": {
+        "value": 293.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "OUTLIER",
+      "severity": "info",
+      "field": "monthly_recurring_revenue",
+      "source_row_number": 72,
+      "message": "'MRR' is unusually high compared with the whole dataset (flag only; the value is kept).",
+      "affected_kpis": [
+        "MRR"
+      ],
+      "details": {
+        "value": 322.16,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065,
+        "direction": "high"
+      }
+    },
+    {
+      "issue_code": "ZERO_VALUE",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 2,
+      "message": "'Revenue' is a genuine zero; kept as zero, not treated as missing.",
+      "affected_kpis": [],
+      "details": {}
+    },
+    {
+      "issue_code": "ZERO_VALUE",
+      "severity": "info",
+      "field": "revenue_amount",
+      "source_row_number": 3,
+      "message": "'Revenue' is a genuine zero; kept as zero, not treated as missing.",
+      "affected_kpis": [],
+      "details": {}
+    }
+  ],
+  "duplicates": {
+    "configured": true,
+    "applied": true,
+    "skipped_reason": null,
+    "key": [
+      "organization_id",
+      "period"
+    ],
+    "duplicate_row_extras": 1,
+    "key_conflict_groups": 1,
+    "key_conflict_rows": 2,
+    "identifier_conflict_rows": 0,
+    "rows_without_complete_key": 2,
+    "surplus_rows": 2
+  },
+  "outliers": {
+    "enabled": true,
+    "method": "iqr",
+    "k": 1.5,
+    "min_values": 8,
+    "scope": "whole_dataset",
+    "peer_groups": "not_implemented_in_release_1",
+    "fields": {
+      "revenue_amount": {
+        "n": 69,
+        "flagged_rows": [
+          25,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "skipped_reason": null,
+        "q1": 6.02,
+        "q3": 76.34,
+        "lower_bound": -99.46000000000002,
+        "upper_bound": 181.82000000000002
+      },
+      "expense_amount": {
+        "n": 69,
+        "flagged_rows": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "skipped_reason": null,
+        "q1": 10.86,
+        "q3": 148.52,
+        "lower_bound": -195.63000000000005,
+        "upper_bound": 355.01000000000005
+      },
+      "cash_balance": {
+        "n": 69,
+        "flagged_rows": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "skipped_reason": null,
+        "q1": 281.5,
+        "q3": 2148.75,
+        "lower_bound": -2519.375,
+        "upper_bound": 4949.625
+      },
+      "employee_count": {
+        "n": 69,
+        "flagged_rows": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "skipped_reason": null,
+        "q1": 8.0,
+        "q3": 81.0,
+        "lower_bound": -101.5,
+        "upper_bound": 190.5
+      },
+      "monthly_recurring_revenue": {
+        "n": 70,
+        "flagged_rows": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "skipped_reason": null,
+        "q1": 6.6275,
+        "q3": 68.4025,
+        "lower_bound": -86.03500000000001,
+        "upper_bound": 161.065
+      }
+    },
+    "flagged": 56
+  },
+  "periods": {
+    "inconsistent_cells": 2,
+    "time_dimension": true,
+    "periods": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "distinct_periods": 6,
+    "min_periods": 3,
+    "gap_entities": 3
+  },
+  "kpi_readiness": [
+    {
+      "kpi": "MRR",
+      "status": "ready",
+      "required_fields": [
+        {
+          "field": "monthly_recurring_revenue",
+          "status": "ok",
+          "reason": null
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "ARR",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "annual_recurring_revenue",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Customer Churn Rate",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "customer_churn_flag",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "customer_id",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Trial Conversion Rate",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "trial_conversion_flag",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "customer_id",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "CAC",
+      "status": "ready",
+      "required_fields": [
+        {
+          "field": "acquisition_spend",
+          "status": "ok",
+          "reason": null
+        },
+        {
+          "field": "new_customers",
+          "status": "ok",
+          "reason": null
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "LTV to CAC",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "customer_lifetime_value",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "customer_acquisition_cost",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Expense Trend",
+      "status": "warning",
+      "required_fields": [
+        {
+          "field": "expense_amount",
+          "status": "warning",
+          "reason": "0 missing and 1 invalid value(s)."
+        },
+        {
+          "field": "date",
+          "status": "warning",
+          "reason": "0 missing and 2 invalid value(s)."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Net Cash Flow",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "cash_inflow",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "cash_outflow",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        },
+        {
+          "field": "date",
+          "status": "warning",
+          "reason": "0 missing and 2 invalid value(s)."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Receivables",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "outstanding_amount",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    },
+    {
+      "kpi": "Employee Headcount",
+      "status": "blocked",
+      "required_fields": [
+        {
+          "field": "employee_id",
+          "status": "blocked",
+          "reason": "No column is mapped to this field."
+        }
+      ],
+      "note": "Readiness of the data only. Eligibility and calculation belong to the KPI engine."
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "DECLARE_CURRENCY",
+      "message": "Confirm the currency for 'Funding Raised'. No currency is assumed.",
+      "field": "funding_amount",
+      "source": "engine"
+    }
+  ],
+  "analysis_summary": {
+    "status": "available",
+    "reason_code": null,
+    "reason": null,
+    "data": {
+      "dataset": {
+        "row_count": 73,
+        "date_range": {
+          "start": "2026-06-30",
+          "end": "2026-11-30"
+        },
+        "periods_available": 6
+      },
+      "summary_cards": [
+        {
+          "status": "available",
+          "field": "revenue_amount",
+          "label": "Revenue",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 69,
+            "missing": 1,
+            "sum": 6768.82,
+            "mean": 98.0988,
+            "median": 17.37,
+            "min": 0.0,
+            "max": 1500.0,
+            "std": 204.9239
+          }
+        },
+        {
+          "status": "available",
+          "field": "expense_amount",
+          "label": "Expenses",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 69,
+            "missing": 1,
+            "sum": 10456.76,
+            "mean": 151.5472,
+            "median": 30.95,
+            "min": 7.36,
+            "max": 667.5,
+            "std": 225.2236
+          }
+        },
+        {
+          "status": "available",
+          "field": "cash_balance",
+          "label": "Cash Balance",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 69,
+            "missing": 1,
+            "sum": 143417.97,
+            "mean": 2078.5213,
+            "median": 456.88,
+            "min": 69.91,
+            "max": 9354.62,
+            "std": 2952.6146
+          }
+        },
+        {
+          "status": "available",
+          "field": "funding_amount",
+          "label": "Funding Raised",
+          "unit": null,
+          "stats": {
+            "count": 70,
+            "missing": 0,
+            "sum": 500.0,
+            "mean": 7.1429,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 500.0,
+            "std": 59.7614
+          }
+        },
+        {
+          "status": "available",
+          "field": "employee_count",
+          "label": "Employee Count",
+          "unit": null,
+          "stats": {
+            "count": 69,
+            "missing": 1,
+            "sum": null,
+            "mean": 71.8696,
+            "median": 21.0,
+            "min": 5.0,
+            "max": 294.0,
+            "std": 95.2668
+          }
+        },
+        {
+          "status": "available",
+          "field": "monthly_recurring_revenue",
+          "label": "MRR",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 70,
+            "missing": 0,
+            "sum": 4874.31,
+            "mean": 69.633,
+            "median": 15.66,
+            "min": 0.0,
+            "max": 322.89,
+            "std": 103.247
+          }
+        },
+        {
+          "status": "available",
+          "field": "new_customers",
+          "label": "New Customers",
+          "unit": "count",
+          "stats": {
+            "count": 70,
+            "missing": 0,
+            "sum": 589.0,
+            "mean": 8.4143,
+            "median": 9.0,
+            "min": 2.0,
+            "max": 15.0,
+            "std": 4.0807
+          }
+        },
+        {
+          "status": "available",
+          "field": "acquisition_spend",
+          "label": "Acquisition Spend",
+          "unit": "INR lakh",
+          "stats": {
+            "count": 70,
+            "missing": 0,
+            "sum": 2038.6,
+            "mean": 29.1229,
+            "median": 17.5,
+            "min": 2.1,
+            "max": 157.48,
+            "std": 29.6778
+          }
+        }
+      ],
+      "charts": {
+        "trend": {
+          "status": "available",
+          "field": "revenue_amount",
+          "label": "Revenue",
+          "unit": "INR lakh",
+          "aggregation": "sum",
+          "min_periods_required": 3,
+          "points": [
+            {
+              "period": "2026-06",
+              "value": 851.9100000000001,
+              "records": 12,
+              "entities_expected": 12,
+              "entities_reporting": 12,
+              "complete": true
+            },
+            {
+              "period": "2026-07",
+              "value": 870.8299999999999,
+              "records": 11,
+              "entities_expected": 12,
+              "entities_reporting": 11,
+              "complete": false
+            },
+            {
+              "period": "2026-08",
+              "value": 831.43,
+              "records": 10,
+              "entities_expected": 12,
+              "entities_reporting": 10,
+              "complete": false
+            },
+            {
+              "period": "2026-09",
+              "value": 626.19,
+              "records": 11,
+              "entities_expected": 12,
+              "entities_reporting": 11,
+              "complete": false
+            },
+            {
+              "period": "2026-10",
+              "value": 994.4000000000001,
+              "records": 12,
+              "entities_expected": 12,
+              "entities_reporting": 12,
+              "complete": true
+            },
+            {
+              "period": "2026-11",
+              "value": 2167.55,
+              "records": 11,
+              "entities_expected": 12,
+              "entities_reporting": 11,
+              "complete": false
+            }
+          ],
+          "partial_periods": 4,
+          "note": "Some periods are missing data for one or more entities, so those totals are understated. Missing values are not treated as zero."
+        },
+        "breakdown": {
+          "status": "available",
+          "field": "revenue_amount",
+          "dimension": "funding_stage",
+          "label": "Revenue by Funding Stage",
+          "unit": "INR lakh",
+          "aggregation": "sum",
+          "top_n": 5,
+          "items": [
+            {
+              "label": "Series B",
+              "value": 3581.32
+            },
+            {
+              "label": "Seed",
+              "value": 1822.04
+            },
+            {
+              "label": "Series A",
+              "value": 1298.98
+            },
+            {
+              "label": "Pre-Seed",
+              "value": 66.48
+            }
+          ]
+        },
+        "distribution": {
+          "status": "available",
+          "field": "revenue_amount",
+          "label": "Distribution of Revenue",
+          "unit": "INR lakh",
+          "bins": [
+            {
+              "from": 0.0,
+              "to": 150.0,
+              "count": 57
+            },
+            {
+              "from": 150.0,
+              "to": 300.0,
+              "count": 0
+            },
+            {
+              "from": 300.0,
+              "to": 450.0,
+              "count": 11
+            },
+            {
+              "from": 450.0,
+              "to": 600.0,
+              "count": 0
+            },
+            {
+              "from": 600.0,
+              "to": 750.0,
+              "count": 0
+            },
+            {
+              "from": 750.0,
+              "to": 900.0,
+              "count": 0
+            },
+            {
+              "from": 900.0,
+              "to": 1050.0,
+              "count": 0
+            },
+            {
+              "from": 1050.0,
+              "to": 1200.0,
+              "count": 0
+            },
+            {
+              "from": 1200.0,
+              "to": 1350.0,
+              "count": 0
+            },
+            {
+              "from": 1350.0,
+              "to": 1500.0,
+              "count": 1
+            }
+          ]
+        }
+      },
+      "table": {
+        "status": "available",
+        "columns": [
+          {
+            "key": "organization_id",
+            "label": "Startup ID",
+            "type": "identifier",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "organization_name",
+            "label": "Startup Name",
+            "type": "text",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "sub_sector",
+            "label": "Sub-sector",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "funding_stage",
+            "label": "Funding Stage",
+            "type": "category",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "date",
+            "label": "Reporting Date",
+            "type": "date",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "revenue_amount",
+            "label": "Revenue",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "expense_amount",
+            "label": "Expenses",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "cash_balance",
+            "label": "Cash Balance",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "funding_amount",
+            "label": "Funding Raised",
+            "type": "currency",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "employee_count",
+            "label": "Employee Count",
+            "type": "number",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "monthly_recurring_revenue",
+            "label": "MRR",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          },
+          {
+            "key": "new_customers",
+            "label": "New Customers",
+            "type": "number",
+            "unit": null,
+            "sortable": true
+          },
+          {
+            "key": "acquisition_spend",
+            "label": "Acquisition Spend",
+            "type": "currency",
+            "unit": "INR lakh",
+            "sortable": true
+          }
+        ],
+        "rows": [
+          {
+            "source_row": 7,
+            "organization_id": "SG-SAAS-001",
+            "organization_name": "Nimbus Metrics",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 4.28,
+            "expense_amount": 7.72,
+            "cash_balance": null,
+            "funding_amount": 0.0,
+            "employee_count": 5.0,
+            "monthly_recurring_revenue": 3.94,
+            "new_customers": 10.0,
+            "acquisition_spend": 12.49
+          },
+          {
+            "source_row": 13,
+            "organization_id": "SG-SAAS-002",
+            "organization_name": "Quillbase",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 6.02,
+            "expense_amount": 10.86,
+            "cash_balance": 100.67,
+            "funding_amount": 0.0,
+            "employee_count": 8.0,
+            "monthly_recurring_revenue": 5.54,
+            "new_customers": 15.0,
+            "acquisition_spend": 19.37
+          },
+          {
+            "source_row": 19,
+            "organization_id": "SG-SAAS-003",
+            "organization_name": "Orbit Ledger",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 5.26,
+            "expense_amount": 9.49,
+            "cash_balance": 88.03,
+            "funding_amount": 0.0,
+            "employee_count": 7.0,
+            "monthly_recurring_revenue": 4.84,
+            "new_customers": 3.0,
+            "acquisition_spend": 3.01
+          },
+          {
+            "source_row": 25,
+            "organization_id": "SG-SAAS-004",
+            "organization_name": "Brightpath Cloud",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 1500.0,
+            "expense_amount": 26.6,
+            "cash_balance": 281.5,
+            "funding_amount": 0.0,
+            "employee_count": 18.0,
+            "monthly_recurring_revenue": 14.54,
+            "new_customers": 3.0,
+            "acquisition_spend": 5.19
+          },
+          {
+            "source_row": 31,
+            "organization_id": "SG-SAAS-005",
+            "organization_name": "Tessera Labs",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 18.39,
+            "expense_amount": 30.95,
+            "cash_balance": 827.62,
+            "funding_amount": 0.0,
+            "employee_count": 21.0,
+            "monthly_recurring_revenue": 16.92,
+            "new_customers": 8.0,
+            "acquisition_spend": 16.13
+          },
+          {
+            "source_row": 37,
+            "organization_id": "SG-SAAS-006",
+            "organization_name": "Harbor Stack",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 21.88,
+            "expense_amount": 36.84,
+            "cash_balance": 389.89,
+            "funding_amount": 0.0,
+            "employee_count": 25.0,
+            "monthly_recurring_revenue": 20.13,
+            "new_customers": 3.0,
+            "acquisition_spend": 6.84
+          },
+          {
+            "source_row": 43,
+            "organization_id": "SG-SAAS-007",
+            "organization_name": "Lumen Works",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-11-30",
+            "revenue_amount": 17.01,
+            "expense_amount": 28.63,
+            "cash_balance": 303.07,
+            "funding_amount": 0.0,
+            "employee_count": 19.0,
+            "monthly_recurring_revenue": 15.65,
+            "new_customers": 10.0,
+            "acquisition_spend": 14.74
+          },
+          {
+            "source_row": 49,
+            "organization_id": "SG-SAAS-008",
+            "organization_name": "Pivotal Desk",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Series A",
+            "date": "2026-11-30",
+            "revenue_amount": 72.83,
+            "expense_amount": 131.05,
+            "cash_balance": 1712.66,
+            "funding_amount": 0.0,
+            "employee_count": 74.0,
+            "monthly_recurring_revenue": 67.0,
+            "new_customers": 2.0,
+            "acquisition_spend": 4.9
+          },
+          {
+            "source_row": 55,
+            "organization_id": "SG-SAAS-009",
+            "organization_name": "Cinder Data",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Series A",
+            "date": "2026-11-30",
+            "revenue_amount": 82.54,
+            "expense_amount": 148.52,
+            "cash_balance": 1940.97,
+            "funding_amount": 0.0,
+            "employee_count": 83.0,
+            "monthly_recurring_revenue": 75.94,
+            "new_customers": 14.0,
+            "acquisition_spend": 77.33
+          },
+          {
+            "source_row": 61,
+            "organization_id": "SG-SAAS-010",
+            "organization_name": "Alder Systems",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Series A",
+            "date": "2026-11-30",
+            "revenue_amount": 88.37,
+            "expense_amount": 159.02,
+            "cash_balance": 2078.1,
+            "funding_amount": 0.0,
+            "employee_count": 89.0,
+            "monthly_recurring_revenue": 81.3,
+            "new_customers": 10.0,
+            "acquisition_spend": 33.26
+          },
+          {
+            "source_row": 66,
+            "organization_id": "SG-SAAS-011",
+            "organization_name": "Meridian Apps",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Series B",
+            "date": "2026-11-30",
+            "revenue_amount": 350.97,
+            "expense_amount": 667.5,
+            "cash_balance": 7735.65,
+            "funding_amount": 0.0,
+            "employee_count": 294.0,
+            "monthly_recurring_revenue": 322.89,
+            "new_customers": 8.0,
+            "acquisition_spend": 47.2
+          },
+          {
+            "source_row": 6,
+            "organization_id": "SG-SAAS-001",
+            "organization_name": "Nimbus Metrics",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 3.82,
+            "expense_amount": 7.65,
+            "cash_balance": 69.91,
+            "funding_amount": 0.0,
+            "employee_count": 5.0,
+            "monthly_recurring_revenue": 3.51,
+            "new_customers": 8.0,
+            "acquisition_spend": 9.58
+          },
+          {
+            "source_row": 12,
+            "organization_id": "SG-SAAS-002",
+            "organization_name": "Quillbase",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 5.37,
+            "expense_amount": 10.76,
+            "cash_balance": 105.51,
+            "funding_amount": 0.0,
+            "employee_count": 7.0,
+            "monthly_recurring_revenue": 4.94,
+            "new_customers": 3.0,
+            "acquisition_spend": 2.73
+          },
+          {
+            "source_row": 18,
+            "organization_id": "SG-SAAS-003",
+            "organization_name": "Orbit Ledger",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Pre-Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 4.7,
+            "expense_amount": 9.4,
+            "cash_balance": 92.26,
+            "funding_amount": 0.0,
+            "employee_count": 6.0,
+            "monthly_recurring_revenue": 4.32,
+            "new_customers": 3.0,
+            "acquisition_spend": 3.44
+          },
+          {
+            "source_row": 24,
+            "organization_id": "SG-SAAS-004",
+            "organization_name": "Brightpath Cloud",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 14.63,
+            "expense_amount": 26.34,
+            "cash_balance": 292.3,
+            "funding_amount": 0.0,
+            "employee_count": 17.0,
+            "monthly_recurring_revenue": 13.46,
+            "new_customers": 7.0,
+            "acquisition_spend": 12.86
+          },
+          {
+            "source_row": 30,
+            "organization_id": "SG-SAAS-005",
+            "organization_name": "Tessera Labs",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 17.03,
+            "expense_amount": 30.66,
+            "cash_balance": 840.18,
+            "funding_amount": 0.0,
+            "employee_count": 20.0,
+            "monthly_recurring_revenue": 15.67,
+            "new_customers": 10.0,
+            "acquisition_spend": 14.87
+          },
+          {
+            "source_row": 36,
+            "organization_id": "SG-SAAS-006",
+            "organization_name": "Harbor Stack Ltd",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 20.26,
+            "expense_amount": 36.49,
+            "cash_balance": 404.85,
+            "funding_amount": 0.0,
+            "employee_count": 24.0,
+            "monthly_recurring_revenue": 18.64,
+            "new_customers": 10.0,
+            "acquisition_spend": 25.75
+          },
+          {
+            "source_row": 42,
+            "organization_id": "SG-SAAS-007",
+            "organization_name": "Lumen Works",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Seed",
+            "date": "2026-10-31",
+            "revenue_amount": 15.75,
+            "expense_amount": 28.36,
+            "cash_balance": 314.69,
+            "funding_amount": 0.0,
+            "employee_count": 19.0,
+            "monthly_recurring_revenue": 14.49,
+            "new_customers": 13.0,
+            "acquisition_spend": 34.44
+          },
+          {
+            "source_row": 48,
+            "organization_id": "SG-SAAS-008",
+            "organization_name": "Pivotal Desk",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Series A",
+            "date": "2026-10-31",
+            "revenue_amount": 69.36,
+            "expense_amount": 129.82,
+            "cash_balance": 1770.88,
+            "funding_amount": 0.0,
+            "employee_count": 72.0,
+            "monthly_recurring_revenue": 63.81,
+            "new_customers": 6.0,
+            "acquisition_spend": 33.27
+          },
+          {
+            "source_row": 54,
+            "organization_id": "SG-SAAS-009",
+            "organization_name": "Cinder Data",
+            "sub_sector": "SaaS Startups",
+            "funding_stage": "Series A",
+            "date": "2026-10-31",
+            "revenue_amount": 78.61,
+            "expense_amount": 147.12,
+            "cash_balance": 2006.95,
+            "funding_amount": 0.0,
+            "employee_count": null,
+            "monthly_recurring_revenue": 72.32,
+            "new_customers": 9.0,
+            "acquisition_spend": 37.18
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "page_size": 20,
+          "total_rows": 70,
+          "total_pages": 4
+        },
+        "sort": {
+          "key": "date",
+          "direction": "desc"
+        }
+      }
+    },
+    "meta": {
+      "sub_sector": "SaaS Startups",
+      "date_format": "DD/MM/YYYY",
+      "fields_used": [
+        "organization_id",
+        "organization_name",
+        "sub_sector",
+        "funding_stage",
+        "date",
+        "revenue_amount",
+        "expense_amount",
+        "cash_balance",
+        "funding_amount",
+        "employee_count",
+        "monthly_recurring_revenue",
+        "new_customers",
+        "acquisition_spend"
+      ],
+      "generated_at": "2026-12-19T09:05:43+00:00",
+      "currency": "INR",
+      "currency_source": "detected_from_data"
+    },
+    "warnings": [
+      {
+        "code": "INVALID_VALUES",
+        "severity": "warning",
+        "field": "sub_sector",
+        "message": "1 invalid value(s) in Sub-sector were left out of the calculations."
+      },
+      {
+        "code": "INVALID_VALUES",
+        "severity": "warning",
+        "field": "date",
+        "message": "2 invalid value(s) in Reporting Date were left out of the calculations."
+      },
+      {
+        "code": "NULL_REQUIRED",
+        "severity": "warning",
+        "field": "revenue_amount",
+        "message": "1 value(s) are missing in Revenue. They are not counted as zero."
+      },
+      {
+        "code": "INVALID_VALUES",
+        "severity": "warning",
+        "field": "expense_amount",
+        "message": "1 invalid value(s) in Expenses were left out of the calculations."
+      },
+      {
+        "code": "NULL_REQUIRED",
+        "severity": "warning",
+        "field": "cash_balance",
+        "message": "1 value(s) are missing in Cash Balance. They are not counted as zero."
+      },
+      {
+        "code": "INVALID_VALUES",
+        "severity": "warning",
+        "field": "employee_count",
+        "message": "1 invalid value(s) in Employee Count were left out of the calculations."
+      }
+    ],
+    "recommendations": [
+      {
+        "code": "DECLARE_CURRENCY",
+        "message": "Confirm the currency for 'Funding Raised'. No currency is assumed.",
+        "field": "funding_amount",
+        "source": "engine"
+      }
+    ]
+  }
+}

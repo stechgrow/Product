@@ -1,0 +1,14 @@
+{
+  "http_status": 404,
+  "body": {
+    "status": "error",
+    "reason_code": "NOT_FOUND",
+    "reason": "The requested item was not found.",
+    "data": null,
+    "meta": {
+      "generated_at": "2026-12-19T09:05:21+00:00"
+    },
+    "warnings": [],
+    "recommendations": []
+  }
+}
