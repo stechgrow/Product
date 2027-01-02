@@ -1,6 +1,6 @@
 # Stechgrow dataset upload backend
 
-This FastAPI backend accepts CSV, XLS, XLSX, and JSON files up to 25 MiB. It retains the original bytes of successful uploads and stores parsed rows, dataset metadata, and the profile separately from the original.
+This FastAPI backend accepts CSV, XLS, XLSX, and JSON files up to 1 GB (1,000,000,000 bytes) per file. It retains the original bytes of successful uploads and stores parsed rows, dataset metadata, and the profile separately from the original.
 
 ## Run locally
 
@@ -110,6 +110,8 @@ Display `detail.message` and use `detail.code` for programmatic handling. `issue
 ## Local deployment limits
 
 Run a single API worker with a writable `data/datasets` directory. The process runs ingestion in background tasks and persists the original, job state, and dataset snapshot on local disk. Jobs interrupted by a process restart report a failure on startup unless their dataset had already been saved. This MVP still needs the team's shared authorization, tenant/uploader metadata, private storage, and a durable queue before using it for shared or production data.
+
+Parsing and profiling keep the parsed rows in memory. Memory and disk use depend on the file format and contents.
 
 ## Column mapping and manual review
 

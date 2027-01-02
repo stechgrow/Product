@@ -42,10 +42,17 @@ def dataset_profile(snapshot: dict[str, Any]) -> dict[str, Any]:
     return build_profile(metadata["dataset_id"], parsed, metadata["uploaded_at"])
 
 
+def validate_file_size(size: int) -> None:
+    if size > MAX_FILE_SIZE:
+        fail(f"The file exceeds the upload limit of {MAX_FILE_SIZE:,} bytes.", 413)
+
+
 def accept_file(file: UploadFile) -> dict[str, Any]:
     filename = (file.filename or "").replace("\\", "/").rsplit("/", maxsplit=1)[-1]
     extension = Path(filename).suffix.lower()
     validate_extension(extension)
+    if file.size is not None:
+        validate_file_size(file.size)
     dataset_id = str(uuid4())
     original = datasets.source_path(dataset_id)
     original.parent.mkdir(parents=True, exist_ok=True)
@@ -55,8 +62,7 @@ def accept_file(file: UploadFile) -> dict[str, Any]:
         try:
             while chunk := file.file.read(1024 * 1024):
                 size += len(chunk)
-                if size > MAX_FILE_SIZE:
-                    fail("The file is larger than the 25 MB limit.", 413)
+                validate_file_size(size)
                 target.write(chunk)
             if not size:
                 fail("The uploaded file is empty.", code="empty_file")
